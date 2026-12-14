@@ -1,0 +1,23 @@
+[[resources]]
+title = "Agent Workflows: Architecture, Frameworks, and Optimization"
+venue = "arXiv 2026"
+paper = "https://arxiv.org/abs/2612.03811"
+repo = "agent-workflows-survey"
+
+[[resources]]
+title = "Discrete Tokenization for Multimodal LLMs: A Comprehensive Survey"
+venue = "TPAMI 2026"
+paper = "https://arxiv.org/abs/2507.22920"
+repo = "awesome-discrete-token-for-llms"
+
+[[resources]]
+title = "Implicit Reasoning in Large Language Models: A Comprehensive Survey"
+venue = "arXiv 2025"
+paper = "https://arxiv.org/abs/2509.02350"
+repo = "awesome-llm-implicit-reasoning"
+
+[[resources]]
+title = "Hyperbolic Graph Neural Networks: A Review of Methods and Applications"
+venue = "arXiv 2022"
+paper = "https://arxiv.org/abs/2202.13852"
+repo = "awesome-hyperbolic-graph-learning"

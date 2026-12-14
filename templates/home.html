@@ -1,0 +1,39 @@
+<section class="hero">
+  <div class="wrap intro">
+    <div class="headline">
+      <h1>DIGAI Lab</h1>
+      <p class="fullname">$fullname</p>
+      <p class="university">$campus<span>$school</span></p>
+    </div>
+    <img class="art" alt="" src="/assets/surface.webp" width="2400" height="1290" fetchpriority="high">
+  </div>
+</section>
+<div class="wrap">
+  <section id="projects" class="block">
+    <h2>$research</h2>
+    <div class="tools" hidden>
+      <div class="topics" role="group" aria-label="$topic_label">$buttons</div>
+      <div class="controls">
+        <label class="year"><select aria-label="$year_label"><option value="">$years</option>$options</select>$down</label>
+        <label class="search">$search_icon<input type="search" placeholder="$search" aria-label="$search"></label>
+      </div>
+    </div>
+    <span class="sr" role="status" id="count"></span>
+    <div class="cards">$cards</div>
+    <div id="empty" hidden><p>$empty</p><button type="button">$reset</button></div>
+  </section>
+  <section id="resources" class="block">
+    <h2>$resources</h2>
+    <div class="papers">$papers</div>
+  </section>
+  <section id="about" class="block">
+    <h2>$about</h2>
+    <div>
+      <p>$intro</p>
+      <div class="actions">
+        <a href="$recruit">$join $out</a>
+        <a href="https://yangmenglinsite.github.io/publications/">$publications $out</a>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,27 @@
+name = "HERec"
+title = "Breaking Information Cocoons: A Hyperbolic Framework for Balancing Exploration and Exploitation in Recommender Systems"
+authors = ["Qiyao Ma", "Menglin Yang", "Mingxuan Ju", "Tong Zhao", "Neil Shah", "Rex Ying"]
+year = 2026
+venue = "KDD"
+booktitle = "Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2"
+pages = "3631--3642"
+doi = "10.1145/3770855.3817909"
+topics = ["retrieval", "geometry"]
+paper = "https://arxiv.org/abs/2411.13865"
+code = "https://github.com/Martin-qyma/HERec"
+distinction = "Oral"
+summary = "HERec lets people choose how far recommendations stray from their familiar interests."
+summary_zh = "HERec 让用户自己决定，推荐内容可以在多大程度上跳出已有的兴趣范围。"
+method = "A reader who likes detective novels might want more mysteries or a chance to try another genre. HERec combines text descriptions with past interactions to learn a hierarchy of interests in hyperbolic space. Users can adjust how widely the system explores neighboring branches when it selects items."
+method_zh = "喜欢侦探小说的读者，有时想多找几本推理书，有时也想试试其他题材。HERec 结合文本描述和历史交互记录，在双曲空间中学习兴趣之间的层次关系。用户可以调整推荐系统在相邻分支中探索的范围。"
+results = "On Amazon Books, HERec retrieved 16.82% of relevant books in the top 20 recommendations, compared with 15.99% for HICF. The diversity score for those lists also rose from 0.5261 to 0.5754. These offline scores measure the recommendations themselves, leaving the long-term effect on reading habits open."
+results_zh = "在 Amazon Books 数据集上，HERec 前 20 条推荐的召回率为 16.82%，HICF 为 15.99%。推荐列表的多样性得分也从 0.5261 提升至 0.5754。这些离线指标衡量的是推荐列表的表现，对长期阅读习惯的影响仍有待研究。"
+
+[comparison]
+metric = "Recall@20 on Amazon Books"
+metric_zh = "Amazon Books 前 20 条召回率"
+baseline = "HICF"
+baseline_score = 15.99
+score = 16.82
+table = 1
+source = "https://arxiv.org/html/2411.13865v4#S5.T1"

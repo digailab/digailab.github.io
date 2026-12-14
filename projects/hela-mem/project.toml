@@ -1,0 +1,26 @@
+name = "HeLa-Mem"
+title = "HeLa-Mem: Hebbian Learning and Associative Memory for LLM Agents"
+authors = ["Jinchang Zhu", "Jindong Li", "Cheng Zhang", "Jiahong Liu", "Menglin Yang"]
+year = 2026
+venue = "ACL"
+booktitle = "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+pages = "13757--13769"
+doi = "10.18653/v1/2026.acl-long.625"
+topics = ["llm"]
+paper = "https://aclanthology.org/2026.acl-long.625/"
+code = "https://github.com/ReinerBRO/HeLa-Mem"
+summary = "HeLa-Mem links related memories so agents can recall details from past conversations."
+summary_zh = "HeLa-Mem 将相关记忆联系起来，让智能体能回忆起过往对话中的细节。"
+method = "How can an agent recall an earlier conversation when a new question uses different words? HeLa-Mem stores episodes in a graph and strengthens links between memories that the agent recalls together. It distills recurring patterns into facts, so the agent can retrieve both specific episodes and the knowledge they share."
+method_zh = "用户换一种说法提问时，智能体如何想起之前聊过的内容？HeLa-Mem 把对话片段存入记忆图，每当智能体同时回忆起几段往事，就会增强它们之间的关联。系统还会从反复出现的内容中提炼事实，方便智能体同时检索具体经历和共通信息。"
+results = "On LoCoMo questions about time, GPT-4o-mini scored 47.29 F1 with HeLa-Mem and 41.58 with MemoryOS. HeLa-Mem used 1,010 context tokens compared with 2,000 for MemoryOS. Early in a conversation, the agent has fewer associations to draw on."
+results_zh = "在 LoCoMo 的时间推理题上，GPT-4o-mini 使用 HeLa-Mem 时的 F1 得分为 47.29，使用 MemoryOS 时为 41.58。两种方法分别使用了 1,010 和 2,000 个上下文词元。对话刚开始时，智能体能利用的记忆关联还比较少。"
+
+[comparison]
+metric = "Temporal F1 on LoCoMo · GPT-4o-mini"
+metric_zh = "LoCoMo 时间推理 F1 · GPT-4o-mini"
+baseline = "MemoryOS"
+baseline_score = 41.58
+score = 47.29
+table = 1
+source = "https://aclanthology.org/2026.acl-long.625.pdf#page=7"

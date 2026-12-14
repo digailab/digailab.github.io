@@ -1,0 +1,25 @@
+name = "Ψ-RAG"
+title = "Hierarchical Abstract Tree for Cross-Document Retrieval Augmented Generation"
+authors = ["Ziwen Zhao", "Menglin Yang"]
+year = 2026
+venue = "ICML"
+booktitle = "Proceedings of the 43rd International Conference on Machine Learning"
+pages = "162579--162609"
+topics = ["llm", "retrieval"]
+paper = "https://proceedings.mlr.press/v306/zhao26bk.html"
+code = "https://github.com/Newiz430/Psi-RAG"
+summary = "Ψ-RAG searches a tree of summaries to connect evidence scattered across documents."
+summary_zh = "Ψ-RAG 通过检索分层摘要树，把散落在多篇文档中的证据联系起来。"
+method = "Some questions require a clue from one document to find the answer in another. Ψ-RAG groups related passages from across a collection into a tree, with broader summaries at higher levels. An agent reformulates the question as it reads, using both keyword and semantic searches to find supporting passages."
+method_zh = "有些问题需要先从一篇文档中找到线索，再去另一篇文档中寻找答案。Ψ-RAG 把文档集合中的相关段落组织成树，层级越高，摘要涵盖的范围越广。智能体一边阅读一边调整检索问题，结合关键词和语义搜索寻找证据。"
+results = "Across six question-answering benchmarks, the version of Ψ-RAG that uses summaries averaged 62.77 F1, compared with 55.41 for HippoRAG 2. On HotpotQA alone, HippoRAG 2 held a small lead with 75.40 F1 against 74.59 for Ψ-RAG."
+results_zh = "在六个问答基准上，使用摘要的 Ψ-RAG 版本平均 F1 得分为 62.77，HippoRAG 2 为 55.41。单看 HotpotQA，HippoRAG 2 以 75.40 的 F1 得分略高于 Ψ-RAG 的 74.59。"
+
+[comparison]
+metric = "Mean F1 across six QA benchmarks"
+metric_zh = "六个问答基准的平均 F1"
+baseline = "HippoRAG 2"
+baseline_score = 55.41
+score = 62.77
+table = 2
+source = "https://arxiv.org/html/2605.00529v1#S5.T2"

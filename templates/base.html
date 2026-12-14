@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title</title>
+  <meta name="description" content="$description">
+  <link rel="canonical" href="$origin$path">
+  <link rel="alternate" hreflang="en" href="$origin$en_path">
+  <link rel="alternate" hreflang="zh-Hans" href="$origin$zh_path">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <meta property="og:image" content="$origin$cover">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="$origin$path">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">$skip</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="$home" aria-label="DIGAI Lab"><img src="/assets/lab-logo.webp" alt="DIGAI Lab" width="1080" height="532"></a>
+      <nav id="nav" aria-label="$nav">
+        <a href="${home}#projects">$projects</a>
+        <a href="${home}#resources">$resources</a>
+        <a href="${home}#about">$about</a>
+      </nav>
+      <a class="gh" href="https://github.com/digailab" aria-label="DIGAI Lab GitHub">$github<span>GitHub</span>$out</a>
+      <a class="language" href="$other" lang="$other_lang" hreflang="$other_lang">$globe$language</a>
+      <button class="menu" aria-expanded="false" aria-label="$nav" aria-controls="nav" hidden>$menu$close</button>
+    </div>
+  </header>
+  <main id="main">$content</main>
+  <footer>
+    <div class="wrap foot">
+      <span>© DIGAI Lab · HKUST(GZ)</span>
+      <a href="https://github.com/digailab/digailab.github.io/blob/main/CONTRIBUTING.md">$contribute $out</a>
+    </div>
+  </footer>
+</body>
+</html>

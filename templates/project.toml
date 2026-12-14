@@ -1,0 +1,56 @@
+# 复制到 projects/<slug>/project.toml，替换下方示例。
+# 目录名只用小写英文字母、数字和连字符。所有链接使用公开的 HTTPS 地址。
+
+# 首页卡片的必填信息。作者按正式发表顺序逐个填写，年份不加引号。
+name = "HeLa-Mem"
+title = "HeLa-Mem: Hebbian Learning and Associative Memory for LLM Agents"
+authors = ["Jinchang Zhu", "Jindong Li", "Cheng Zhang", "Jiahong Liu", "Menglin Yang"]
+year = 2026
+venue = "ACL"
+# 至少选一个研究方向，可选值为 "llm"、"geometry"、"retrieval"。
+topics = ["llm"]
+paper = "https://aclanthology.org/2026.acl-long.625/"
+# 用一句英文概括研究问题或主要贡献，建议 75 至 100 个字符。
+summary = "HeLa-Mem links related memories so agents can recall details from past conversations."
+
+# 若已有独立项目页，取消下一行的注释并替换链接。网站将直接链接到该页。
+# page = "https://example.org/project/"
+
+# 由实验室托管项目页时，以下三项必填。已有独立项目页时可删除。
+booktitle = "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+method = "HeLa-Mem stores episodes in a graph. It strengthens links between memories that the agent recalls together."
+results = "On LoCoMo questions about time, GPT-4o-mini scored 47.29 F1 with HeLa-Mem and 41.58 with MemoryOS. The two systems used 1,010 and 2,000 context tokens respectively."
+
+# 中文译文可选。缺失的部分会显示英文。
+# summary_zh = "用一句话介绍这项工作。"
+# method_zh = "说明研究问题和核心方法。"
+# results_zh = "写明评测任务、主要结果和适用条件。"
+
+# 其他可选信息。只取消需要的行的注释，并替换示例。
+# code = "https://github.com/owner/repository"
+# demo = "https://example.org/demo/"
+# data = "https://example.org/data/"
+# distinction = "Spotlight"
+# pages = "13757--13769"
+# doi = "10.18653/v1/2026.acl-long.625"
+
+# 如需替换自动生成的引文，请取消下面整段的注释并粘贴正式 BibTeX。
+# bibtex = '''
+# @inproceedings{example2026,
+#   title = {Paper Title},
+#   author = {Family, Given},
+#   booktitle = {Proceedings Title},
+#   year = {2026}
+# }
+# '''
+
+# 可选的论文结果对比图。所有分数使用 0 到 100 的百分制，source 链接到原文。
+# 这一段放在文件最末尾。取消注释后，将示例数据改为你的实验结果。
+# [comparison]
+# metric = "Temporal F1 on LoCoMo · GPT-4o-mini"
+# metric_zh = "LoCoMo 时间推理 F1 · GPT-4o-mini"
+# baseline = "MemoryOS"
+# baseline_score = 41.58
+# score = 47.29
+# table = 1
+# source = "https://aclanthology.org/2026.acl-long.625.pdf#page=7"
