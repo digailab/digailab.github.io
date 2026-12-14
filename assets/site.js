@@ -72,7 +72,7 @@ if (copy) {
   let timer;
   copy.hidden = false;
   copy.addEventListener("click", async () => {
-    const code = $("pre code");
+    const code = $("#citation pre code");
     try {
       await navigator.clipboard.writeText(code.textContent);
       text.textContent = copy.dataset.ok;

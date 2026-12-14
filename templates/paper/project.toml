@@ -1,0 +1,31 @@
+# 将整个模板目录复制到 projects/<slug>/，把 HypLoRA 样例全部换成自己的论文。
+# 必填 name、title、authors、year、venue、booktitle、topics、paper、summary。
+# topics 可选 llm、geometry、retrieval。论文链接不可与既有条目重复。
+name = "HypLoRA"
+title = "Hyperbolic Fine-Tuning for Large Language Models"
+authors = ["Menglin Yang", "Ram Samarth B B", "Aosong Feng", "Bo Xiong", "Jiahong Liu", "Irwin King", "Rex Ying"]
+# 单位与作者的对应关系可整组删除。两种编号都从 1 开始。
+affiliations = ["HKUST(GZ)", "HKUST", "Indian Institute of Science", "Yale University", "Stanford University", "CUHK"]
+author_affiliations = [[1, 2], [3], [4], [5], [6], [6], [4]]
+corresponding = [1]
+
+year = 2025
+venue = "NeurIPS"
+distinction = "Spotlight"
+booktitle = "Advances in Neural Information Processing Systems 38"
+topics = ["geometry", "llm"]
+paper = "https://proceedings.neurips.cc/paper_files/paper/2025/hash/2a711847bb13b3c55ad74853b7efd70a-Abstract-Conference.html"
+pdf = "https://papers.nips.cc/paper_files/paper/2025/file/2a711847bb13b3c55ad74853b7efd70a-Paper-Conference.pdf"
+arxiv = "https://arxiv.org/abs/2410.04010"
+code = "https://github.com/marlin-codes/HypLoRA"
+doi = "10.52202/085713-0992"
+summary = "HypLoRA tunes language models in hyperbolic space to capture hierarchies among tokens."
+summary_zh = "HypLoRA 在双曲空间中微调语言模型，捕捉词元之间的层次关系。"
+
+# data = "https://example.org/data/"
+# demo = "https://example.org/demo/"
+# 默认引用自动生成。若需要，取消下面四行注释后替换整条引文。
+# bibtex = '''
+# @inproceedings{example2026,
+#   title = {Paper title}, year = {2026} }
+# '''

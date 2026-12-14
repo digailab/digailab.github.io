@@ -1,19 +1,34 @@
 name = "HypLoRA"
 title = "Hyperbolic Fine-Tuning for Large Language Models"
-authors = ["Menglin Yang", "Ram B", "Aosong Feng", "Bo Xiong", "Jiahong Liu", "Irwin King", "Rex Ying"]
+authors = ["Menglin Yang", "Ram Samarth B B", "Aosong Feng", "Bo Xiong", "Jiahong Liu", "Irwin King", "Rex Ying"]
+affiliations = ["HKUST(GZ)", "HKUST", "Indian Institute of Science", "Yale University", "Stanford University", "CUHK"]
+author_affiliations = [[1, 2], [3], [4], [5], [6], [6], [4]]
+corresponding = [1]
 year = 2025
 venue = "NeurIPS"
+distinction = "Spotlight"
 booktitle = "Advances in Neural Information Processing Systems 38"
 topics = ["geometry", "llm"]
 paper = "https://proceedings.neurips.cc/paper_files/paper/2025/hash/2a711847bb13b3c55ad74853b7efd70a-Abstract-Conference.html"
+pdf = "https://papers.nips.cc/paper_files/paper/2025/file/2a711847bb13b3c55ad74853b7efd70a-Paper-Conference.pdf"
+arxiv = "https://arxiv.org/abs/2410.04010"
 code = "https://github.com/marlin-codes/HypLoRA"
-distinction = "Spotlight"
+doi = "10.52202/085713-0992"
 summary = "HypLoRA tunes language models in hyperbolic space to capture hierarchies among tokens."
 summary_zh = "HypLoRA 在双曲空间中微调语言模型，捕捉词元之间的层次关系。"
-method = "In the models studied, common tokens cluster near the origin of the embedding space and rarer tokens tend to lie farther away. HypLoRA uses hyperbolic geometry to model this tree-like structure. It maps hidden states into hyperbolic space, applies a low-rank update there and maps the result back into the model."
-method_zh = "在研究涉及的模型中，高频词元的嵌入向量聚集在原点附近，低频词元通常离原点更远。HypLoRA 用双曲几何刻画这种树状结构。它先将隐藏状态映射到双曲空间，在其中执行低秩更新，再把结果映射回模型原有的空间。"
-results = "On GSM8K math problems, Qwen2.5-7B reached 87.9% accuracy with HypLoRA and 78.6% with LoRA. Both methods trained 0.71% of the model parameters. On MAWPS, the same model saw a smaller gain, from 90.8% to 91.2%."
-results_zh = "在 GSM8K 数学题上，Qwen2.5-7B 使用 HypLoRA 时的准确率为 87.9%，使用 LoRA 时为 78.6%。两种方法都只训练了模型参数的 0.71%。在 MAWPS 上，同一模型的提升较小，准确率从 90.8% 升至 91.2%。"
+bibtex = '''
+@inproceedings{yang2025hyplora,
+  title     = {Hyperbolic Fine-Tuning for Large Language Models},
+  author    = {Yang, Menglin and B B, Ram Samarth and Feng, Aosong and
+    Xiong, Bo and Liu, Jiahong and King, Irwin and Ying, Rex},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {38},
+  pages     = {29613--29648},
+  publisher = {Curran Associates, Inc.},
+  year      = {2025},
+  doi       = {10.52202/085713-0992}
+}
+'''
 
 [comparison]
 metric = "GSM8K accuracy · Qwen2.5-7B"

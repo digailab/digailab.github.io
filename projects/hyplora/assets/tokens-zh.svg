@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 325" font-size="18" font-family="Inter, Arial, PingFang SC, sans-serif">
+<rect x="0" y="0" width="490" height="325" rx="15" fill="#f4f8ff" stroke="none"/>
+<text x="26" y="38" fill="#112a4d" font-size="20" font-weight="650" text-anchor="start">词频与嵌入范数</text>
+<text x="463" y="37" fill="#49627e" font-size="14" font-weight="500" text-anchor="end">LLaMA3-8B</text>
+<text x="28" y="78" fill="#49627e" font-size="15" font-weight="500" text-anchor="start">示例词元</text>
+<text x="174" y="78" fill="#49627e" font-size="15" font-weight="500" text-anchor="middle">平均频次</text>
+<text x="336" y="78" fill="#49627e" font-size="15" font-weight="500" text-anchor="middle">平均范数</text>
+<path d="M26 93L464 93" fill="none" stroke="#dce7f7" stroke-width="1" />
+<text x="28" y="123" fill="#112a4d" font-size="16" font-weight="600" text-anchor="start">to, in</text>
+<text x="214" y="123" fill="#49627e" font-size="16" font-weight="500" text-anchor="end">4,937.4</text>
+<rect x="247" y="109" width="152" height="14" rx="5" fill="#e2eafb" stroke="none"/>
+<rect x="247" y="109" width="89.42666666666666" height="14" rx="5" fill="#a3cbff" stroke="none"/>
+<text x="464" y="123" fill="#205ddc" font-size="16" font-weight="600" text-anchor="end">0.353</text>
+<path d="M26 144L464 144" fill="none" stroke="#dce7f7" stroke-width="1" />
+<text x="28" y="174" fill="#112a4d" font-size="16" font-weight="600" text-anchor="start">how, time</text>
+<text x="214" y="174" fill="#49627e" font-size="16" font-weight="500" text-anchor="end">2,710.0</text>
+<rect x="247" y="160" width="152" height="14" rx="5" fill="#e2eafb" stroke="none"/>
+<rect x="247" y="160" width="115.52" height="14" rx="5" fill="#71aaff" stroke="none"/>
+<text x="464" y="174" fill="#205ddc" font-size="16" font-weight="600" text-anchor="end">0.456</text>
+<path d="M26 195L464 195" fill="none" stroke="#dce7f7" stroke-width="1" />
+<text x="28" y="225" fill="#112a4d" font-size="16" font-weight="600" text-anchor="start">fruit, size</text>
+<text x="214" y="225" fill="#49627e" font-size="16" font-weight="500" text-anchor="end">292.6</text>
+<rect x="247" y="211" width="152" height="14" rx="5" fill="#e2eafb" stroke="none"/>
+<rect x="247" y="211" width="126.41333333333334" height="14" rx="5" fill="#4579f0" stroke="none"/>
+<text x="464" y="225" fill="#205ddc" font-size="16" font-weight="600" text-anchor="end">0.499</text>
+<path d="M26 246L464 246" fill="none" stroke="#dce7f7" stroke-width="1" />
+<text x="28" y="276" fill="#112a4d" font-size="16" font-weight="600" text-anchor="start">dog, apple</text>
+<text x="214" y="276" fill="#49627e" font-size="16" font-weight="500" text-anchor="end">97.1</text>
+<rect x="247" y="262" width="152" height="14" rx="5" fill="#e2eafb" stroke="none"/>
+<rect x="247" y="262" width="144.14666666666668" height="14" rx="5" fill="#214fc1" stroke="none"/>
+<text x="464" y="276" fill="#205ddc" font-size="16" font-weight="600" text-anchor="end">0.569</text>
+</svg>

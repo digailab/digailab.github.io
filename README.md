@@ -1,14 +1,16 @@
 # DIGAI Lab
 
-[Research projects](https://digailab.github.io/) · [中文主页](https://digailab.github.io/zh/) · [提交项目](CONTRIBUTING.md) · [项目模板](templates/project.toml)
+[Research projects](https://digailab.github.io/) · [中文主页](https://digailab.github.io/zh/) · [中文项目贡献指南](CONTRIBUTING.md)
 
-The Data Intelligence and Geometric AI Laboratory at HKUST(GZ) publishes project pages and links to papers, code and research collections here.
+The Data Intelligence and Geometric AI Laboratory at HKUST(GZ) shares papers, code and research collections here.
 
 ## Add a publication
 
-Copy [the template](templates/project.toml) to `projects/<slug>/project.toml` and open a pull request. Add a cover image in the same folder if available. The site can host the paper directly, as in [HeLa-Mem](projects/hela-mem), or link to a separate project site, as in [PCB-Bench](projects/pcb-bench). Fill in the optional comparison table only for scores on a 0–100 scale. Include the paper table and source URL so readers can check the numbers.
+- **Markdown project page** — Copy [the starter folder](templates/paper/) to `projects/<slug>/`. Replace the HypLoRA example in `project.toml`, `page.md` and `tables/results.md`. Translate `page.zh.md` or remove it to use English on both pages. See [HypLoRA](projects/hyplora/) for figures and shared results tables.
+- **Short project page** — Copy [the single-file template](templates/project.toml) to `projects/<slug>/project.toml`. Fill in the method and findings as in [HeLa-Mem](projects/hela-mem/).
+- **Existing project site** — Use the single-file template and set `page` to the public HTTPS URL as in [PCB-Bench](projects/pcb-bench/).
 
-See the [Chinese submission guide](CONTRIBUTING.md) for the GitHub web editor workflow. Each hosted paper has stable English and Chinese paths. Untranslated text falls back to English.
+Open a pull request against `main`. GitHub Actions checks contributions and publishes merged changes to GitHub Pages. Keep published folder names stable so incoming links continue to work.
 
 ## Preview and test
 
@@ -20,10 +22,8 @@ python3 -m unittest discover -s tests -v
 python3 -m http.server 8000 --directory _site --bind 127.0.0.1
 ```
 
-Open [the preview](http://127.0.0.1:8000/). The build replaces the generated `_site/` directory. Keep source changes in `projects/`, `resources.toml`, `templates/`, `assets/` and `build.py`. Project cards sort by year and then directory name.
-
-GitHub Actions checks pull requests and publishes the generated files from `main` to GitHub Pages. To correct a project, edit its original directory and keep its URL unchanged.
+Open [the preview](http://127.0.0.1:8000/). Each build replaces the generated `_site/` directory. Project cards sort by year and then folder name.
 
 ## Sources
 
-The [lab identity and wordmark](https://yangmenglinsite.github.io/recruitment_en/) and [selected publications](https://yangmenglinsite.github.io/publications/) come from the principal investigator’s public pages. Each project links to its paper and code. The cover illustrations are conceptual. Numerical comparisons link to their source tables. The site includes [Inter](https://fonts.google.com/specimen/Inter) under the [SIL Open Font License](assets/inter-OFL.txt).
+The [lab wordmark](https://yangmenglinsite.github.io/recruitment_en/) and [selected publications](https://yangmenglinsite.github.io/publications/) come from the principal investigator’s public pages. Each project links to its paper. The site includes [Inter](https://fonts.google.com/specimen/Inter) under the [SIL Open Font License](assets/inter-OFL.txt).

@@ -21,6 +21,7 @@ jobs:
           python3 build.py
           python3 -m unittest discover -s tests -v
           node --check assets/site.js
+          node --check assets/paper.js
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 290" font-size="18" font-family="Inter, Arial, PingFang SC, sans-serif">
+<rect x="0" y="0" width="944" height="290" rx="16" fill="#f5f8ff" stroke="none"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7390bc"/></marker></defs>
+<path d="M60 89L395 89" fill="none" stroke="#7390bc" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M548 89L814 89" fill="none" stroke="#7390bc" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M857 89L895 89" fill="none" stroke="#7390bc" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M107 207L187 207" fill="none" stroke="#7390bc" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M339 207L399 207" fill="none" stroke="#7390bc" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M546 207L605 207" fill="none" stroke="#7390bc" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M756 207L836 207" fill="none" stroke="#7390bc" stroke-width="2.4" />
+<path d="M836 207L836 111" fill="none" stroke="#7390bc" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M107 89L107 207" fill="none" stroke="#7390bc" stroke-width="2.4" />
+<circle cx="107" cy="89" r="5" fill="#112a4d" stroke="white" stroke-width="1.6"/>
+<text x="45" y="96" fill="#112a4d" font-size="29" font-weight="600" text-anchor="middle">x</text>
+<text x="913" y="96" fill="#112a4d" font-size="29" font-weight="600" text-anchor="middle">z</text>
+<circle cx="836" cy="89" r="20" fill="#112a4d" stroke="white" stroke-width="1.6"/>
+<text x="836" y="97" fill="white" font-size="27" font-weight="500" text-anchor="middle">+</text>
+<rect x="397" y="60" width="150" height="58" rx="10" fill="#112a4d" stroke="none"/>
+<text x="472" y="96" fill="white" font-size="19" font-weight="600" text-anchor="middle">冻结权重 W</text>
+<rect x="190" y="176" width="146" height="62" rx="10" fill="#e1ebff" stroke="none"/>
+<text x="263" y="215" fill="#205ddc" font-size="23" font-weight="650" text-anchor="middle">exp</text>
+<text x="263" y="264" fill="#49627e" font-size="17" font-weight="500" text-anchor="middle">指数映射</text>
+<rect x="399" y="176" width="146" height="62" rx="10" fill="#244fd4" stroke="none"/>
+<text x="472" y="215" fill="white" font-size="23" font-weight="650" text-anchor="middle">LLR</text>
+<text x="472" y="264" fill="#49627e" font-size="17" font-weight="500" text-anchor="middle">低秩变换</text>
+<rect x="608" y="176" width="146" height="62" rx="10" fill="#e1ebff" stroke="none"/>
+<text x="681" y="215" fill="#205ddc" font-size="23" font-weight="650" text-anchor="middle">log</text>
+<text x="681" y="264" fill="#49627e" font-size="17" font-weight="500" text-anchor="middle">对数映射</text>
+<text x="472" y="153" fill="#205ddc" font-size="16" font-weight="600" text-anchor="middle">双曲适配器</text>
+<path d="M191 148L358 148" fill="none" stroke="#b5ccf7" stroke-width="1.5" />
+<path d="M584 148L752 148" fill="none" stroke="#b5ccf7" stroke-width="1.5" />
+</svg>

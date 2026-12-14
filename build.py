@@ -7,6 +7,9 @@ import shutil
 from string import Template
 import tomllib
 from urllib.parse import urlsplit
+from xml.etree import ElementTree
+
+from paper_markdown import render
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "_site"
@@ -30,10 +33,35 @@ def valid_url(value):
             and not re.search(r'[\s\\<>"]', value))
 
 
-def validate(p, slug):
+CREDITS = {"affiliations", "author_affiliations", "corresponding"}
+OPTIONAL |= CREDITS | {"arxiv", "pdf"}
+
+
+def validate_credits(p):
+    def indices(items, size):
+        return (isinstance(items, list) and items and
+                all(type(i) is int and 1 <= i <= size for i in items))
+
+    if "corresponding" in p and not indices(p["corresponding"], len(p["authors"])):
+        raise ValueError("Use 1-based author numbers in corresponding")
+    if "affiliations" in p or "author_affiliations" in p:
+        orgs = p.get("affiliations")
+        refs = p.get("author_affiliations")
+        if (not isinstance(orgs, list) or not all(isinstance(n, str) and n.strip() for n in orgs)
+                or not isinstance(refs, list) or len(refs) != len(p["authors"])
+                or not all(indices(entry, len(orgs)) for entry in refs)):
+            raise ValueError("Give each author a list of 1-based affiliation numbers")
+
+
+def validate(p, slug, markdown=False):
     if not re.fullmatch("[a-z0-9]+(?:-[a-z0-9]+)*", slug):
         raise ValueError(f"Invalid project directory {slug!r}")
-    missing = (REQUIRED if "page" in p else REQUIRED | HOSTED) - p.keys()
+    required = REQUIRED
+    if "page" not in p:
+        required = REQUIRED | ({"booktitle"} if markdown else HOSTED)
+    if markdown and "page" in p:
+        raise ValueError(f"{slug} cannot use both an external page and page.md")
+    missing = required - p.keys()
     extra = p.keys() - REQUIRED - HOSTED - OPTIONAL
     if missing or extra:
         raise ValueError(f"{slug} missing {sorted(missing)}, unknown {sorted(extra)}")
@@ -51,7 +79,7 @@ def validate(p, slug):
         for field in ("baseline_score", "score"):
             if type(chart.get(field)) not in (int, float) or not 0 <= chart[field] <= 100:
                 raise ValueError(f"{slug} needs a percentage for comparison.{field}")
-    for field in p.keys() - {"authors", "topics", "year", "comparison"}:
+    for field in p.keys() - CREDITS - {"authors", "topics", "year", "comparison"}:
         if not isinstance(p[field], str) or not p[field].strip():
             raise ValueError(f"{slug} needs text for {field}")
     if type(p["year"]) is not int or not 1900 <= p["year"] <= 2100:
@@ -61,9 +89,10 @@ def validate(p, slug):
         if not isinstance(items, list) or not items or not all(
                 isinstance(x, str) and x.strip() for x in items):
             raise ValueError(f"{slug} needs a nonempty list for {field}")
+    validate_credits(p)
     if set(p["topics"]) - TOPICS.keys():
         raise ValueError(f"{slug} has an unknown topic")
-    for field in p.keys() & {"paper", "code", "demo", "data", "page"}:
+    for field in p.keys() & {"paper", "code", "demo", "data", "page", "arxiv", "pdf"}:
         if not valid_url(p[field]):
             raise ValueError(f"{slug} needs an HTTPS address for {field}")
 
@@ -75,16 +104,22 @@ def load_projects():
             continue
         slug = folder.name
         path = folder / "project.toml"
+        if folder.is_symlink() or path.is_symlink():
+            raise ValueError(f"Use local project files: {folder}")
         with path.open("rb") as source:
             project = tomllib.load(source)
-        validate(project, slug)
+        markdown = (folder / "page.md").is_file()
+        if not markdown and (folder / "page.zh.md").exists():
+            raise ValueError(f"{slug} needs page.md alongside page.zh.md")
+        validate(project, slug, markdown)
         if any(old["paper"] == project["paper"] for old in projects):
             raise ValueError(f"Duplicate paper in {slug}")
         covers = [f for f in folder.glob("cover.*") if f.suffix in (".webp", ".jpg", ".png")]
         if len(covers) > 1 or any(f.is_symlink() or not f.is_file() for f in covers):
             raise ValueError(f"Check the cover file in {slug}")
         cover = "/assets/covers/" + slug + covers[0].suffix if covers else "/assets/surface.webp"
-        projects.append(dict(project, slug=slug, cover=cover, source=covers[0] if covers else None))
+        projects.append(dict(project, slug=slug, cover=cover, source=covers[0] if covers else None,
+                             markdown=markdown))
     return sorted(projects, key=lambda p: -p["year"])
 
 
@@ -201,7 +236,56 @@ def comparison(p, zh):
             f'<a href="{source}">{table} {icon("out")}</a></figcaption>{"".join(rows)}</figure>')
 
 
+def credits(p, zh):
+    authors = []
+    for i, name in enumerate(p["authors"], 1):
+        refs = []
+        if "author_affiliations" in p:
+            refs = list(map(str, p["author_affiliations"][i-1]))
+        if i in p.get("corresponding", []):
+            refs.append("*")
+        marker = f'<sup>{",".join(refs)}</sup>' if refs else ""
+        authors.append(f'<span>{escape(name)}{marker}</span>')
+    orgs = [f'<span><sup>{i}</sup>{escape(name)}</span>'
+            for i, name in enumerate(p.get("affiliations", []), 1)]
+    if p.get("corresponding"):
+        orgs.append("<span><sup>*</sup>" + ("通讯作者" if zh else "Corresponding author") + "</span>")
+    affiliations = '<p class="institutions">' + " ".join(orgs) + "</p>" if orgs else ""
+    return ", ".join(authors), affiliations
+
+
+def paper_html(p, home, zh):
+    folder = ROOT / "projects" / p["slug"]
+    src = folder / "page.zh.md" if zh and (folder / "page.zh.md").exists() else folder / "page.md"
+    if src.is_symlink():
+        raise ValueError(f"Expected regular Markdown file: {src}")
+    body, toc = render(src.read_text(encoding="utf-8"), folder, p["slug"])
+    if "comparison" in p:
+        body = body.replace("</section>", comparison(p, zh) + "</section>", 1)
+    cite = "引用" if zh else "Citation"
+    toc.append(("citation", cite))
+    authors, affiliations = credits(p, zh)
+    links = [("pdf" if "pdf" in p else "paper", "Paper", "论文", "paper"),
+             ("code", "Code", "代码", "github"), ("arxiv", "arXiv", "arXiv", "link"),
+             ("data", "Data", "数据", "link"), ("demo", "Demo", "演示", "link")]
+    return template(
+        "paper", home=home, hero=p.get("hero", p["cover"]), content=body,
+        name=escape(p["name"]), title=escape(p["title"].removeprefix(p["name"] + ": ")),
+        authors=authors, affiliations=affiliations, venue=venue(p),
+        links="".join(link(p[key], cn if zh else en, symbol) for key, en, cn, symbol in links if key in p),
+        sections="".join(link("#" + anchor, label) for anchor, label in toc),
+        top="回到顶部" if zh else "Back to top", contents="文章目录" if zh else "On this page",
+        arrow=icon("arrow"), back=icon("back"), out=icon("out"), paper=escape(p["paper"]),
+        projects="所有项目" if zh else "All projects", proceedings="正式论文" if zh else "Publication",
+        cite="引用" if zh else "Cite", citation_title=cite,
+        copy_icon=icon("copy"), copy="复制 BibTeX" if zh else "Copy BibTeX", ok="已复制" if zh else "Copied",
+        manual="请手动复制" if zh else "Select and copy", bib=escape(citation(p)),
+    )
+
+
 def project_html(p, home, zh):
+    if p.get("markdown"):
+        return paper_html(p, home, zh)
     links = [("paper", "Paper", "论文", "paper"), ("code", "Code", "代码", "github"),
              ("data", "Data", "数据", "link"), ("demo", "Demo", "演示", "link")]
     return template(
@@ -216,12 +300,16 @@ def project_html(p, home, zh):
     )
 
 
-def write_page(zh, subpath, content, title, description, cover):
+def write_page(zh, subpath, content, title, description, cover, markdown=False):
     home = "/zh/" if zh else "/"
     target = home + subpath
     other = ("/" if zh else "/zh/") + subpath
+    extras = ""
+    if markdown:
+        extras = ('  <link rel="stylesheet" href="/assets/paper.css">\n'
+                  '  <script defer src="/assets/paper.js"></script>\n')
     html = template(
-        "base", origin=ORIGIN, home=home, path=target, en_path="/" + subpath, zh_path="/zh/" + subpath,
+        "base", paper_assets=extras, origin=ORIGIN, home=home, path=target, en_path="/" + subpath, zh_path="/zh/" + subpath,
         other=other, lang="zh-Hans" if zh else "en", other_lang="en" if zh else "zh-Hans",
         language="EN" if zh else "中文", title=escape(title), description=description,
         cover=cover, content=content, nav="导航" if zh else "Navigation", skip="跳到正文" if zh else "Skip to content",
@@ -235,6 +323,41 @@ def write_page(zh, subpath, content, title, description, cover):
     return ORIGIN + target
 
 
+def check_diagram(path):
+    # Standalone SVGs are addressable on the same origin as the site.
+    root = ElementTree.parse(path).getroot()
+    if root.tag != "{http://www.w3.org/2000/svg}svg":
+        raise ValueError(f"Expected an SVG drawing: {path}")
+    for node in root.iter():
+        tag = node.tag.split("}")[-1].lower()
+        if tag in {"script", "foreignobject", "animate", "animatetransform", "set", "iframe"}:
+            raise ValueError(f"Use static SVG elements in {path}")
+        for key, value in node.attrib.items():
+            attr = key.split("}")[-1].lower()
+            if attr.startswith("on") or (attr in {"href", "src"} and not value.startswith("#")):
+                raise ValueError(f"Use local references and no event handlers in {path}")
+
+
+def publish_art(p):
+    # English and Chinese pages both use /projects/<slug>/ for their illustrations.
+    folder = ROOT / "projects" / p["slug"]
+    dst = OUT / "projects" / p["slug"]
+    if folder.is_symlink() or (folder / "assets").is_symlink():
+        raise ValueError(f"Symlinked project assets in {folder}")
+    for image in [folder / "hero.webp", *(folder / "assets").glob("*")]:
+        if not image.exists() or image.suffix not in (".webp", ".png", ".jpg", ".svg"):
+            continue
+        if image.is_symlink() or not image.is_file():
+            raise ValueError(f"Expected a regular illustration file: {image}")
+        if image.suffix == ".svg":
+            check_diagram(image)
+        target = dst / image.relative_to(folder)
+        target.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(image, target)
+        if image.name == "hero.webp" and image.parent == folder:
+            p["hero"] = "/" + str(target.relative_to(OUT))
+
+
 def build():
     projects = load_projects()
     resources = tomllib.loads((ROOT / "resources.toml").read_text(encoding="utf-8"))["resources"]
@@ -243,6 +366,8 @@ def build():
     shutil.copytree(ROOT / "assets", OUT / "assets")
     (OUT / "assets" / "covers").mkdir(exist_ok=True)
     for p in projects:
+        if p["markdown"]:
+            publish_art(p)
         if p["source"]:
             shutil.copyfile(p["source"], OUT / p["cover"].lstrip("/"))
     urls = []
@@ -255,7 +380,7 @@ def build():
         for p in projects:
             if "page" not in p:
                 urls.append(write_page(zh, f"projects/{p['slug']}/", project_html(p, home, zh),
-                                       p["name"] + " · DIGAI Lab", local(p, "summary", zh), p["cover"]))
+                                       p["name"] + " · DIGAI Lab", local(p, "summary", zh), p.get("hero", p["cover"]), p["markdown"]))
     (OUT / "sitemap.txt").write_text("\n".join(urls) + "\n")
     (OUT / "robots.txt").write_text(f"Sitemap: {ORIGIN}/sitemap.txt\n")
     print(f"Built {len(urls)} pages from {len(projects)} projects and {len(resources)} surveys")

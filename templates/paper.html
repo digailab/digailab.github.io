@@ -1,0 +1,35 @@
+<article class="paper" id="top">
+  <div class="paper-hero">
+    <div class="wrap paper-heading">
+      <div class="identity">
+        <div class="paper-venue">$venue</div>
+        <h1 lang="en"><span class="short-title">$name</span> <span class="long-title">$title</span></h1>
+        <p class="byline" lang="en">$authors</p>
+        $affiliations
+        <div class="paper-links">
+          $links
+          <a href="#citation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5H7a4 4 0 0 0-4 4v6h7V9H3m18-4h-3a4 4 0 0 0-4 4v6h7V9h-7" transform="translate(24 22) rotate(180)"/></svg>$cite</a>
+        </div>
+      </div>
+      <img class="paper-art" src="$hero" alt="" fetchpriority="high">
+    </div>
+  </div>
+  <div class="paper-index" role="navigation" aria-label="$contents">
+    <div class="paper-column index-inner">
+      <div class="anchors">$sections</div>
+      <a class="to-top" href="#top" aria-label="$top">$arrow</a>
+    </div>
+  </div>
+  <div class="paper-column manuscript">
+    $content
+    <section id="citation">
+      <div class="citation-head">
+        <h2>$citation_title</h2>
+        <button type="button" id="copy" hidden data-ok="$ok" data-manual="$manual">$copy_icon<span aria-live="polite">$copy</span></button>
+      </div>
+      <pre><code>$bib</code></pre>
+      <div class="paper-end"><a href="${home}#projects">$back $projects</a>
+        <a href="$paper">$proceedings $out</a></div>
+    </section>
+  </div>
+</article>
