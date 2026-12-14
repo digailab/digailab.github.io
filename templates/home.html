@@ -1,22 +1,31 @@
-<section class="hero">
-  <div class="wrap intro">
+<section class="hero" aria-labelledby="lab-name">
+  <img class="terrain" alt="" src="/assets/terrain.webp" width="2200" height="960" fetchpriority="high">
+  <div class="wrap">
     <div class="headline">
-      <h1>DIGAI Lab</h1>
-      <p class="fullname">$fullname</p>
-      <p class="university">$campus<span>$school</span></p>
+      <p class="eyebrow">DIGAI Lab <span>/</span> HKUST(GZ)</p>
+      <h1 id="lab-name">$headline</h1>
+      <p class="mission">$mission</p>
     </div>
-    <img class="art" alt="" src="/assets/surface.webp" width="2400" height="1290" fetchpriority="high">
   </div>
 </section>
 <div class="wrap">
-  <section id="projects" class="block">
-    <h2>$research</h2>
-    <div class="tools" hidden>
-      <div class="topics" role="group" aria-label="$topic_label">$buttons</div>
-      <div class="controls">
+  <section id="research" class="block">
+    <div class="section-title">
+      <h2>$areas_title</h2>
+      <a class="view-all" href="${home}#projects" data-show-all>$view_all $arrow</a>
+    </div>
+    <div class="areas">$areas</div>
+  </section>
+  <section id="projects" class="block" tabindex="-1">
+    <div class="section-title">
+      <h2>$research</h2>
+      <div class="controls" hidden>
         <label class="year"><select aria-label="$year_label"><option value="">$years</option>$options</select>$down</label>
         <label class="search">$search_icon<input type="search" placeholder="$search" aria-label="$search"></label>
       </div>
+    </div>
+    <div class="tools" hidden>
+      <div class="topics" role="group" aria-label="$topic_label">$buttons</div>
     </div>
     <span class="sr" role="status" id="count"></span>
     <div class="cards">$cards</div>

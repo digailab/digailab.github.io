@@ -25,12 +25,37 @@ const tools = $(".tools");
 if (tools) {
   const buttons = Array.from(document.querySelectorAll("[data-topic]"));
   const cards = Array.from(document.querySelectorAll(".card"));
-  const year = $("select");
+  const year = $(".year select");
   const search = $('input[type="search"]');
   const chinese = document.documentElement.lang === "zh-Hans";
   const normalize = text => text.normalize("NFKC").toLowerCase().replace(/[\s–—-]/g, "");
   const index = cards.map(card => normalize(card.dataset.search));
   let topic = "";
+
+  function readTopic() {
+    const selected = new URLSearchParams(location.search).get("topic");
+    topic = buttons.some(b => b.dataset.topic === selected) ? selected : "";
+    filter();
+  }
+
+  function selectTopic(next, jump) {
+    topic = next;
+    const url = new URL(location.href);
+    if (topic) url.searchParams.set("topic", topic);
+    else url.searchParams.delete("topic");
+    if (jump) {
+      year.value = search.value = "";
+      url.hash = "projects";
+      history.pushState(null, "", url);
+    } else {
+      history.replaceState(null, "", url);
+    }
+    filter();
+    if (jump) {
+      $("#projects").focus({preventScroll: true});
+      $("#projects").scrollIntoView();
+    }
+  }
 
   function filter() {
     const query = normalize(search.value);
@@ -50,19 +75,27 @@ if (tools) {
 
   for (const button of buttons) {
     button.addEventListener("click", () => {
-      topic = button.dataset.topic;
-      filter();
+      selectTopic(button.dataset.topic, false);
+    });
+  }
+  for (const link of document.querySelectorAll("[data-area], [data-show-all]")) {
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      selectTopic(link.dataset.area || "", true);
     });
   }
   year.addEventListener("change", filter);
   search.addEventListener("input", filter);
   $("#empty button").addEventListener("click", () => {
-    topic = year.value = search.value = "";
-    filter();
+    year.value = search.value = "";
+    selectTopic("", false);
     search.focus();
   });
-  window.addEventListener("pageshow", filter);
-  tools.hidden = false;
+  window.addEventListener("popstate", readTopic);
+  window.addEventListener("pageshow", readTopic);
+  tools.hidden = $(".controls").hidden = false;
+  readTopic();
 }
 
 const copy = $("#copy");
@@ -86,5 +119,9 @@ if (copy) {
 }
 
 $(".language").addEventListener("click", event => {
-  event.currentTarget.hash = location.hash;
+  const destination = new URL(event.currentTarget.href);
+  const topic = new URLSearchParams(location.search).get("topic");
+  if (tools && topic) destination.searchParams.set("topic", topic);
+  destination.hash = location.hash;
+  event.currentTarget.href = destination;
 });

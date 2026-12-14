@@ -7,8 +7,8 @@ title = "HeLa-Mem: Hebbian Learning and Associative Memory for LLM Agents"
 authors = ["Jinchang Zhu", "Jindong Li", "Cheng Zhang", "Jiahong Liu", "Menglin Yang"]
 year = 2026
 venue = "ACL"
-# 至少选一个研究方向，可选值为 "llm"、"geometry"、"retrieval"。
-topics = ["llm"]
+# 至少选一个研究方向，可选值为 "agents"、"llm"、"retrieval"、"geometry"。
+topics = ["agents", "llm"]
 paper = "https://aclanthology.org/2026.acl-long.625/"
 # 用一句英文概括研究问题或主要贡献，建议 75 至 100 个字符。
 summary = "HeLa-Mem links related memories so agents can recall details from past conversations."

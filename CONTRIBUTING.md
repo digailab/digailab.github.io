@@ -25,7 +25,7 @@ cp -R templates/paper projects/my-project
 | [tables/results.md](templates/paper/tables/results.md) | 中英文共用的对比数据。如不需要，删除表格及正文中引用它的链接 |
 | [page.zh.md](templates/paper/page.zh.md) | 中文正文。如暂时没有翻译，删除此文件，中文页会显示英文正文 |
 
-`project.toml` 的必填字段为 `name`、`title`、`authors`、`year`、`venue`、`booktitle`、`topics`、`paper`、`summary`。按正式论文顺序填写作者，年份用整数。`venue` 填简称，`booktitle` 填用于引用的全称。`topics` 从 `llm`、`geometry`、`retrieval` 中至少选一个。
+`project.toml` 的必填字段为 `name`、`title`、`authors`、`year`、`venue`、`booktitle`、`topics`、`paper`、`summary`。按正式论文顺序填写作者，年份用整数。`venue` 填简称，`booktitle` 填用于引用的全称。`topics` 从 `agents`（智能体世界模型）、`llm`（大语言模型）、`retrieval`（检索与推荐）、`geometry`（几何学习） 中至少选一个。
 
 - 可补充中文简介 `summary_zh`、报告类型 `distinction`、`doi` 和公开的 HTTPS 链接 `pdf`、`arxiv`、`code`、`data`、`demo`。
 - `affiliations` 和 `author_affiliations` 成对填写。每位作者对应一个单位编号列表。例如 `[[1], [1, 2]]` 表示第一位作者来自单位 1，第二位来自单位 1 和 2。`corresponding = [1]` 表示第一位作者是通讯作者。两套编号都从 1 开始。

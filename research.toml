@@ -1,0 +1,31 @@
+[agents]
+name = "Agentic World Models"
+name_zh = "智能体世界模型"
+filter = "World models"
+filter_zh = "世界模型"
+text = "How can agents improve their own skills? We study memory and recursive self-improvement (RSI) in world models for enterprise workflows and PCB design."
+text_zh = "智能体如何利用记忆不断改进技能？我们研究递归自我改进（RSI），探索世界模型在企业工作流和印制电路板（PCB）设计中的应用。"
+
+[llm]
+name = "Large Language Models"
+name_zh = "大语言模型"
+filter = "Language models"
+filter_zh = "大语言模型"
+text = "We study latent reasoning in language models and explore how looped Transformers refine a solution by reusing the same layers."
+text_zh = "我们研究语言模型在潜在空间中的推理过程，探索循环式 Transformer 如何反复利用同一组网络层来改进答案。"
+
+[retrieval]
+name = "Retrieval & Recommendation"
+name_zh = "检索与推荐"
+filter = "Retrieval & recommendation"
+filter_zh = "检索与推荐"
+text = "We use deep search and retrieval-augmented generation (RAG) to connect evidence across sources. We also study how recommendations adapt as interests change."
+text_zh = "我们研究深度搜索（Deep Search）与检索增强生成（RAG）如何串联不同来源的证据，也关注推荐系统如何适应用户兴趣的变化。"
+
+[geometry]
+name = "Geometric Learning"
+name_zh = "几何学习"
+filter = "Geometric learning"
+filter_zh = "几何学习"
+text = "Words and graph nodes often form hierarchies. We study how hyperbolic representation learning captures these patterns and how curvature shapes the result."
+text_zh = "从词语的类别到图中的节点，数据中常常存在层次关系。我们研究如何用双曲表示学习刻画这些关系，以及空间曲率如何影响模型的学习。"

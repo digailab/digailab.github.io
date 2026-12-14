@@ -1,6 +1,6 @@
 # 将整个模板目录复制到 projects/<slug>/，把 HypLoRA 样例全部换成自己的论文。
 # 必填 name、title、authors、year、venue、booktitle、topics、paper、summary。
-# topics 可选 llm、geometry、retrieval。论文链接不可与既有条目重复。
+# topics 可选 agents、llm、retrieval、geometry。论文链接不可与既有条目重复。
 name = "HypLoRA"
 title = "Hyperbolic Fine-Tuning for Large Language Models"
 authors = ["Menglin Yang", "Ram Samarth B B", "Aosong Feng", "Bo Xiong", "Jiahong Liu", "Irwin King", "Rex Ying"]

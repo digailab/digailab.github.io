@@ -16,11 +16,7 @@ OUT = ROOT / "_site"
 ORIGIN = "https://digailab.github.io"
 GITHUB = "https://github.com/digailab"
 PI = "https://yangmenglinsite.github.io/"
-TOPICS = {
-    "llm": ("LLMs & Agents", "大模型与智能体"),
-    "geometry": ("Geometric Learning", "几何学习"),
-    "retrieval": ("Retrieval & Recommendation", "检索与推荐"),
-}
+TOPICS = tomllib.loads((ROOT / "research.toml").read_text(encoding="utf-8"))
 REQUIRED = {"name", "title", "authors", "year", "venue", "paper", "topics", "summary"}
 HOSTED = {"method", "results", "booktitle"}
 OPTIONAL = {"page", "code", "demo", "data", "distinction", "bibtex", "comparison", "doi", "pages",
@@ -181,9 +177,26 @@ def make_card(p, home, zh):
 
 
 def home_html(projects, resources, home, zh):
+    areas = []
+    labels = {"": "全部" if zh else "All"}
+    related = "查看相关项目" if zh else "View related projects"
+    for topic, area in TOPICS.items():
+        if not re.fullmatch("[a-z0-9-]+", topic):
+            raise ValueError(f"Invalid research key: {topic}")
+        labels[topic] = local(area, "filter", zh)
+        name = local(area, "name", zh)
+        areas.append(f"""
+        <article class="area">
+          <a data-area="{topic}" href="{home}?topic={topic}#projects" aria-label="{name} · {related}">
+            <img src="/assets/research/{topic}.webp" width="840" height="564" alt="">
+            <h3>{name}</h3>
+            <p>{local(area, "text", zh)}</p>
+            <span>{related} {icon("arrow")}</span>
+          </a>
+        </article>""")
     buttons = "".join(
-        f'<button data-topic="{key}" aria-pressed="{str(not key).lower()}">{label[zh]}</button>'
-        for key, label in {"": ("All", "全部"), **TOPICS}.items()
+        f'<button data-topic="{key}" aria-pressed="{str(not key).lower()}">{label}</button>'
+        for key, label in labels.items()
     )
     years = sorted({p["year"] for p in projects}, reverse=True)
     papers = []
@@ -197,16 +210,16 @@ def home_html(projects, resources, home, zh):
           {link(GITHUB + "/" + r["repo"], "论文列表" if zh else "Reading list", "github")}
         </article>""")
     pi = link(PI, "杨萌林" if zh else "Menglin Yang")
-    intro = (f"DIGAI Lab 由香港科技大学（广州）人工智能学域的{pi}教授带领。"
-             "我们研究语言模型与智能体如何记忆和推理，探索检索与推荐中的个性化问题，并用双曲几何刻画数据中的层次结构。"
+    intro = (f"数据智能与几何人工智能实验室（DIGAI Lab）隶属香港科技大学（广州）人工智能学域，由{pi}教授带领。"
              if zh else
-             f"{pi} leads DIGAI Lab in the Artificial Intelligence Thrust at HKUST(GZ). "
-             "We study how language models and agents remember and reason, how search and "
-             "recommendation systems adapt to people, and how hyperbolic geometry captures hierarchies in data.")
+             f"{pi} leads the Data Intelligence and Geometric AI Laboratory (DIGAI Lab) in the "
+             "Artificial Intelligence Thrust at The Hong Kong University of Science and Technology (Guangzhou).")
     return template(
-        "home", fullname="数据智能与几何人工智能实验室" if zh else "Data Intelligence and Geometric AI Laboratory",
-        campus=icon("campus"), school="香港科技大学（广州）" if zh else
-        "The Hong Kong University of Science and Technology (Guangzhou)",
+        "home", home=home, headline="数据智能与<br>几何人工智能实验室" if zh else "Data Intelligence<br><em>&amp;</em> Geometric AI",
+        mission=("我们研究智能体如何从经验中学习、语言模型如何推理，以及如何用几何方法组织和检索知识。"
+                 if zh else "We study how AI systems learn from experience, reason through problems, and find relevant evidence."),
+        areas="".join(areas), areas_title="研究方向" if zh else "Research Areas",
+        arrow=icon("arrow"), view_all="所有项目" if zh else "All projects",
         research="研究项目" if zh else "Research Projects", buttons=buttons,
         topic_label="研究方向" if zh else "Research area", year_label="发表年份" if zh else "Publication year",
         years="全部年份" if zh else "All years", down=icon("down"), search_icon=icon("search"),
@@ -313,6 +326,7 @@ def write_page(zh, subpath, content, title, description, cover, markdown=False):
         other=other, lang="zh-Hans" if zh else "en", other_lang="en" if zh else "zh-Hans",
         language="EN" if zh else "中文", title=escape(title), description=description,
         cover=cover, content=content, nav="导航" if zh else "Navigation", skip="跳到正文" if zh else "Skip to content",
+        research_nav="研究方向" if zh else "Research",
         projects="研究项目" if zh else "Projects", resources="资源" if zh else "Resources",
         about="关于我们" if zh else "About", contribute="提交项目" if zh else "Submit a project",
         github=icon("github"), globe=icon("globe"), out=icon("out"), menu=icon("menu"), close=icon("close"),
@@ -374,9 +388,9 @@ def build():
     for zh in (False, True):
         home = "/zh/" if zh else "/"
         title = "DIGAI Lab · 香港科技大学（广州）" if zh else "DIGAI Lab · HKUST(GZ)"
-        desc = ("香港科技大学（广州）数据智能与几何人工智能实验室的研究项目、论文和代码。" if zh else
-                "Research projects, papers and code from the Data Intelligence and Geometric AI Laboratory at HKUST(GZ).")
-        urls.append(write_page(zh, "", home_html(projects, resources, home, zh), title, desc, "/assets/surface.webp"))
+        desc = ("香港科技大学（广州）数据智能与几何人工智能实验室研究智能体世界模型、大语言模型、检索与推荐和几何学习。" if zh else
+                "DIGAI Lab at HKUST(GZ) studies agentic world models, large language models, retrieval and recommendation, and geometric learning.")
+        urls.append(write_page(zh, "", home_html(projects, resources, home, zh), title, desc, "/assets/terrain.webp"))
         for p in projects:
             if "page" not in p:
                 urls.append(write_page(zh, f"projects/{p['slug']}/", project_html(p, home, zh),

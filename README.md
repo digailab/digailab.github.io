@@ -4,6 +4,10 @@
 
 The Data Intelligence and Geometric AI Laboratory at HKUST(GZ) shares papers, code and research collections here.
 
+## Research areas
+
+Edit the bilingual summaries and labels in [research.toml](research.toml). Project metadata uses the same keys in `topics`. A paper may appear in several areas.
+
 ## Add a publication
 
 - **Markdown project page** — Copy [the starter folder](templates/paper/) to `projects/<slug>/`. Replace the HypLoRA example in `project.toml`, `page.md` and `tables/results.md`. Translate `page.zh.md` or remove it to use English on both pages. See [HypLoRA](projects/hyplora/) for figures and shared results tables.
