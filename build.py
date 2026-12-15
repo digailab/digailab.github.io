@@ -300,7 +300,7 @@ def home_html(projects, resources, home, zh):
         empty="没有匹配的项目。试试其他关键词或清除筛选。" if zh else "No matching projects. Try another keyword or clear the filters.",
         cards=project_cards(projects, home, zh), papers="".join(papers),
         resources="综述与资源" if zh else "Surveys & Resources", about="关于实验室" if zh else "About the Lab",
-        intro=intro, join="加入我们" if zh else "Join the lab", out=icon("out"),
+        intro=intro, join="加入我们" if zh else "Join the lab",
         recruit=PI + ("recruitment/" if zh else "recruitment_en/"),
         publications="更多论文" if zh else "More publications",
     )
@@ -408,7 +408,7 @@ def write_page(zh, subpath, content, title, description, cover, markdown=False):
         research_nav="研究方向" if zh else "Research",
         projects="研究项目" if zh else "Projects", resources="资源" if zh else "Resources",
         about="关于我们" if zh else "About", contribute="提交项目" if zh else "Submit a project",
-        github=icon("github"), globe=icon("globe"), out=icon("out"), menu=icon("menu"), close=icon("close"),
+        github=icon("github"), globe=icon("globe"), menu=icon("menu"), close=icon("close"),
     )
     directory = OUT / target.lstrip("/")
     directory.mkdir(parents=True, exist_ok=True)
