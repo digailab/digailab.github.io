@@ -1,0 +1,16 @@
+name = "Beyond Euclidean"
+title = "Position: Beyond Euclidean – Foundation Models Should Embrace Non-Euclidean Geometries"
+authors = ["Neil He", "Jiahong Liu", "Buze Zhang", "Ngoc Bui", "Ali Maatouk", "Menglin Yang", "Irwin King", "Melanie Weber", "Rex Ying"]
+affiliations = ["Yale University", "The Chinese University of Hong Kong", "Xi’an Jiaotong University", "HKUST(GZ)", "Harvard University"]
+author_affiliations = [[1], [2], [3], [1], [1], [4], [2], [5], [1]]
+equal_contribution = [1, 2]
+corresponding = [6]
+year = 2025
+venue = "LoG"
+distinction = "Oral"
+booktitle = "Proceedings of the Fourth Learning on Graphs Conference"
+topics = ["geometry", "llm"]
+paper = "https://arxiv.org/abs/2504.08896"
+pdf = "https://arxiv.org/pdf/2504.08896"
+summary = "A tree, a cycle and a ring of trees illustrate why a foundation model’s geometry should depend on the relationships it needs to preserve."
+summary_zh = "从树、环和环上生长的树出发，我们讨论如何根据基础模型需要保留的关系选择表示空间。"

@@ -1,0 +1,29 @@
+name = "CLIP Domain Transfer"
+title = "CLIP-Powered Domain Generalization and Domain Adaptation: A Comprehensive Survey"
+authors = ["Jindong Li", "Yongguang Li", "Yali Fu", "Jiahong Liu", "Yixin Liu", "Menglin Yang", "Irwin King"]
+affiliations = ["HKUST(GZ)", "Jilin University", "The Chinese University of Hong Kong", "Griffith University"]
+author_affiliations = [[1], [2], [2], [3], [4], [1], [3]]
+corresponding = [6]
+year = 2026
+venue = "TPAMI"
+booktitle = "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+pages = "5405--5424"
+doi = "10.1109/TPAMI.2026.3651700"
+topics = ["llm"]
+paper = "https://arxiv.org/abs/2504.14280"
+pdf = "https://arxiv.org/pdf/2504.14280"
+website = "https://github.com/jindongli-Ai/Survey_on_CLIP-Powered_Domain_Generalization_and_Adaptation"
+summary = "We compare how CLIP transfers across domains when the available images, source models and target categories change."
+summary_zh = "我们梳理了源域数据、源域模型的可用性以及目标类别的变化如何影响 CLIP 的跨域迁移。"
+bibtex = """
+@article{li2026clip,
+  title   = {{CLIP-Powered Domain Generalization and Domain Adaptation: A Comprehensive Survey}},
+  author  = {Jindong Li and Yongguang Li and Yali Fu and Jiahong Liu and Yixin Liu and Menglin Yang and Irwin King},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {48},
+  number  = {5},
+  pages   = {5405--5424},
+  year    = {2026},
+  doi     = {10.1109/TPAMI.2026.3651700}
+}
+"""

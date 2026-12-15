@@ -25,6 +25,17 @@ class ContentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build.validate(external, "test")
 
+    def test_publication_and_code_link_labels(self):
+        example = dict(self.project, slug="example", cover="/art.webp",
+                       paper="https://neurips.cc/virtual/2026/loc/sydney/poster/123",
+                       code="https://openaccess.thecvf.com/supplement.zip")
+        example.pop("pdf", None)
+        html = build.make_card(example, "/", False)
+        self.assertIn("Poster</a>", html)
+        self.assertIn("Code (ZIP)</a>", html)
+        self.assertNotIn("i-github", html)
+        self.assertEqual(build.publication_button({**example, "pdf": "https://example.org/paper.pdf"})[0], "pdf")
+
     def test_reject_invalid_metadata(self):
         for key, value in [
             ("paper", "javascript:alert(1)"), ("page", "http://example.org"),

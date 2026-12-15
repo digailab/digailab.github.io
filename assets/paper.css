@@ -14,9 +14,10 @@ html { scroll-padding-top: 71px; }
 .paper-venue .award::before { content: "★"; font-size: 13px; color: #b8780b; }
 .paper-heading h1 { margin: 16px 0 22px; color: var(--ink); overflow-wrap: anywhere; }
 .short-title { display: block; font-weight: 725; font-size: clamp(63px,6.2vw,94px); line-height: 1.06; letter-spacing: -.062em; margin-left: -.052em; }
+.wide .short-title { font-size: clamp(43px,4.1vw,62px); text-wrap: balance; }
 .long-title { display: block; font-size: clamp(25px,2.28vw,35px); font-weight: 530; letter-spacing: -.038em; line-height: 1.22; margin-top: 10px; text-wrap: balance; }
 .byline { font-size: clamp(16px,1.23vw,18px); color: #17395f; font-weight: 500; line-height: 1.75; text-wrap: balance; }
-.byline span,.institutions span { white-space: nowrap; }
+.byline span,.institutions span { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
 .paper-heading sup { color: var(--accent); font-size: .69em; line-height: 0; font-weight: 560; margin-left: 2px; }
 .institutions { font-size: 13px; color: #4b617d; line-height: 1.9; max-width: 590px; margin-top: 10px; text-wrap: balance; }
 .institutions span { margin-right: 10px; }
@@ -130,6 +131,13 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .manuscript pre { color: var(--ink); background: var(--light); }
 .paper-end,.paper-end a { display: flex; align-items: center; gap: 7px; }
 .paper-end { justify-content: space-between; margin-top: 30px; font-size: 15px; }
+@media(min-width:981px) {
+  .paper-links:has(a:nth-child(6)) { gap: 7px; }
+  .paper-links:has(a:nth-child(6)) a { padding-inline: clamp(8px,1vw,14px); font-size: 14px; }
+}
+@media(min-width:731px) and (max-width:1100px) {
+  .paper-links:has(a:nth-child(6)) { display: grid; grid-template-columns: repeat(3, max-content); }
+}
 @media(max-width:1080px) {
   .identity { width: 58%; }
   .paper-art { width: 47%; right: -4%; }
@@ -162,6 +170,9 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .paper-links:has(a:nth-child(5)) a { padding: 9px 8px; }
   .paper-links:has(a:nth-child(5)) .icon { width: 14px; }
   .paper-links:has(a:nth-child(5)) { max-width: 450px; margin-inline: auto; }
+  .paper-links:has(a:nth-child(6)) { display: grid; grid-template-columns: repeat(3,max-content); }
+  .paper-links:has(a:nth-child(6)) a { justify-content: center; }
+  .wide .short-title { font-size: clamp(28px,8.5vw,44px); }
   .paper-art { position: static; display: block; margin: 10px auto 0; width: min(87%,330px); aspect-ratio: 68/53; height: auto; }
   .index-inner { gap: 10px; min-height: 54px; }
   .section-picker { display: flex; align-items: center; white-space: nowrap; gap: 12px; font-size: 13px; font-weight: 500; color: var(--soft); }

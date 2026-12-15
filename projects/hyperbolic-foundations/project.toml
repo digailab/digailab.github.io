@@ -1,0 +1,17 @@
+name = "Hyperbolic Models"
+title = "Hyperbolic Deep Learning for Foundation Models: A Survey"
+authors = ["Neil He", "Hiren Madhu", "Ngoc Bui", "Menglin Yang", "Rex Ying"]
+affiliations = ["Yale University", "HKUST(GZ)"]
+author_affiliations = [[1], [1], [1], [2], [1]]
+corresponding = [4]
+year = 2025
+venue = "KDD"
+booktitle = "Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2"
+pages = "6021--6031"
+doi = "10.1145/3711896.3736564"
+topics = ["geometry", "llm"]
+paper = "https://arxiv.org/abs/2507.17787"
+pdf = "https://arxiv.org/pdf/2507.17787"
+website = "https://hyperboliclearning.github.io/events/kdd2025tutorial.html"
+summary = "We trace how language, vision and multimodal models use hyperbolic geometry to represent hierarchies, from a single loss function to an entire Transformer."
+summary_zh = "从损失函数到整个 Transformer，我们梳理语言、视觉和多模态基础模型如何用双曲几何表示层次关系。"

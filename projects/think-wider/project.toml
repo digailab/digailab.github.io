@@ -1,0 +1,47 @@
+name = "WIDER"
+title = "Think Wider: Mitigating Latent Rank Collapse in Implicit Chain-of-Thought Reasoning"
+authors = ["Yuwen Hao", "Menglin Yang"]
+affiliations = ["HKUST(GZ)"]
+author_affiliations = [[1], [1]]
+corresponding = [2]
+pages = "37936--37951"
+topics = ["llm", "geometry"]
+arxiv = "https://arxiv.org/abs/2609.07406"
+code = "https://github.com/whitesweater/WIDER"
+summary = "WIDER trains successive latent reasoning steps to use more distinct directions without adding decoding steps."
+summary_zh = "WIDER 在训练时引导隐式推理的各个步骤沿不同方向展开，无需增加解码步数。"
+year = 2026
+venue = "EMNLP Findings"
+booktitle = "Findings of the Association for Computational Linguistics: EMNLP 2026"
+doi = "10.18653/2026.findings-emnlp.1773"
+paper = "https://aclanthology.org/2026.findings-emnlp.1773/"
+pdf = "https://aclanthology.org/2026.findings-emnlp.1773.pdf"
+bibtex = '''
+@inproceedings{hao-yang-2026-think,
+    title = "Think Wider: Mitigating Latent Rank Collapse in Implicit Chain-of-Thought Reasoning",
+    author = "Hao, Yuwen  and
+      Yang, Menglin",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Jessy  and
+      Elliott, Desmond",
+    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2026",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.findings-emnlp.1773/",
+    doi = "10.18653/2026.findings-emnlp.1773",
+    pages = "37936--37951",
+    ISBN = "979-8-89176-462-0"
+}
+'''
+
+[comparison]
+metric = "ASDiv-Aug accuracy · Qwen3-1.7B"
+metric_zh = "ASDiv-Aug 准确率 · Qwen3-1.7B"
+baseline = "SIM-CoT"
+baseline_score = 72.35
+score = 79.19
+table = 1
+source = "https://aclanthology.org/2026.findings-emnlp.1773.pdf#page=6"

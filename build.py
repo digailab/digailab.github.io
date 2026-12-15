@@ -175,13 +175,28 @@ def local(p, field, zh):
     return escape(p.get(field + "_zh", p[field]) if zh else p[field])
 
 
+def publication_button(p):
+    if "pdf" not in p and "/poster/" in p["paper"]:
+        return ("paper", "Poster", "海报", "paper")
+    return ("pdf" if "pdf" in p else "paper", "Paper", "论文", "paper")
+
+
+def code_button(p):
+    url = urlsplit(p.get("code", ""))
+    if url.path.lower().endswith(".zip"):
+        return ("code", "Code (ZIP)", "代码包", "link")
+    return ("code", "Code", "代码", "github" if url.hostname == "github.com" else "link")
+
+
 def make_card(p, home, zh):
     target = p.get("page", f"{home}projects/{p['slug']}/")
     search = " ".join([p["name"], p["slug"], p["title"], *p["authors"], p["venue"],
                        str(p["year"]), p.get("distinction", ""), p["summary"], p.get("summary_zh", "")])
-    links = link(p["paper"], "论文" if zh else "Paper", "paper")
+    _, en, cn, glyph = publication_button(p)
+    links = link(p["paper"], cn if zh else en, glyph)
     if "code" in p:
-        links += link(p["code"], "代码" if zh else "Code", "github")
+        _, en, cn, glyph = code_button(p)
+        links += link(p["code"], cn if zh else en, glyph)
     return f"""
     <article class="card" data-topics="{' '.join(p['topics'])}" data-year="{p['year']}" data-search="{escape(search)}">
       <a class="visual" href="{escape(target)}" tabindex="-1" aria-hidden="true">
@@ -240,7 +255,7 @@ def home_html(projects, resources, home, zh):
                  if zh else "We study how AI systems learn from experience, reason through problems, and find relevant evidence."),
         areas="".join(areas), areas_title="研究方向" if zh else "Research Areas",
         arrow=icon("arrow"), view_all="所有项目" if zh else "All projects",
-        research="研究项目" if zh else "Research Projects", buttons=buttons,
+        total=len(projects), research="研究项目" if zh else "Research Projects", buttons=buttons,
         topic_label="研究方向" if zh else "Research area", year_label="发表年份" if zh else "Publication year",
         years="全部年份" if zh else "All years", down=icon("down"), search_icon=icon("search"),
         options="".join(f"<option>{year}</option>" for year in years),
@@ -280,7 +295,8 @@ def credits(p, zh):
         if i in p.get("corresponding", []):
             refs.append("*")
         marker = f'<sup>{",".join(refs)}</sup>' if refs else ""
-        authors.append(f'<span>{escape(name)}{marker}</span>')
+        comma = "," if i < len(p["authors"]) else ""
+        authors.append(f'<span>{escape(name)}{marker}{comma}</span>')
     orgs = [f'<span><sup>{i}</sup>{escape(name)}</span>'
             for i, name in enumerate(p.get("affiliations", []), 1)]
     if p.get("equal_contribution"):
@@ -288,7 +304,7 @@ def credits(p, zh):
     if p.get("corresponding"):
         orgs.append("<span><sup>*</sup>" + ("通讯作者" if zh else "Corresponding author") + "</span>")
     affiliations = '<p class="institutions">' + " ".join(orgs) + "</p>" if orgs else ""
-    return ", ".join(authors), affiliations
+    return " ".join(authors), affiliations
 
 
 def paper_html(p, home, zh):
@@ -300,12 +316,15 @@ def paper_html(p, home, zh):
     cite = "引用" if zh else "Citation"
     toc.append(("citation", cite))
     authors, affiliations = credits(p, zh)
-    links = [("pdf" if "pdf" in p else "paper", "Paper", "论文", "paper"),
-             ("code", "Code", "代码", "github"), ("arxiv", "arXiv", "arXiv", "link"),
+    website = (("website", "Repository", "项目仓库", "github")
+               if urlsplit(p.get("website", "")).hostname == "github.com"
+               else ("website", "Project site", "原项目站", "globe"))
+    links = [publication_button(p), code_button(p), ("arxiv", "arXiv", "arXiv", "link"),
              ("data", "Data", "数据", "link"), ("demo", "Demo", "演示", "link"),
-             ("website", "Project site", "原项目站", "globe")]
+             website]
     return template(
         "paper", home=home, hero=p.get("hero", p["cover"]), content=body,
+        title_class="wide" if len(p["name"]) > 12 else "",
         name=escape(p["name"]), title=escape(p["title"].removeprefix(p["name"] + ": ")),
         authors=authors, affiliations=affiliations, venue=venue(p),
         links="".join(link(p[key], cn if zh else en, symbol) for key, en, cn, symbol in links if key in p),

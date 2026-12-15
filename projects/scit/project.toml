@@ -1,0 +1,39 @@
+name = "SCIT"
+title = "SCIT: Testing Causal Cache Carriers in Latent Chain-of-Thought Models"
+authors = ["Yi Ding", "Lijun Huang", "Menglin Yang"]
+affiliations = ["HKUST(GZ)"]
+author_affiliations = [[1], [1], [1]]
+corresponding = [3]
+pages = "17905--17946"
+topics = ["llm"]
+arxiv = "https://arxiv.org/abs/2608.27265"
+code = "https://github.com/YIDING4869/scit-emnlp-2026"
+summary = "SCIT swaps parts of a model’s attention cache to locate the information that changes its answer during latent reasoning."
+summary_zh = "SCIT 通过替换注意力缓存的不同片段，定位隐式推理中哪些信息能改变模型的答案。"
+year = 2026
+venue = "EMNLP Findings"
+booktitle = "Findings of the Association for Computational Linguistics: EMNLP 2026"
+doi = "10.18653/2026.findings-emnlp.846"
+paper = "https://aclanthology.org/2026.findings-emnlp.846/"
+pdf = "https://aclanthology.org/2026.findings-emnlp.846.pdf"
+bibtex = '''
+@inproceedings{ding-etal-2026-scit,
+    title = "{SCIT}: Testing Causal Cache Carriers in Latent Chain-of-Thought Models",
+    author = "Ding, YI  and
+      Huang, Lijun  and
+      Yang, Menglin",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Jessy  and
+      Elliott, Desmond",
+    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2026",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.findings-emnlp.846/",
+    doi = "10.18653/2026.findings-emnlp.846",
+    pages = "17905--17946",
+    ISBN = "979-8-89176-462-0"
+}
+'''

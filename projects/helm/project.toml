@@ -1,0 +1,29 @@
+name = "HELM"
+title = "HELM: Hyperbolic Large Language Models via Mixture-of-Curvature Experts"
+authors = ["Neil He", "Rishabh Anand", "Hiren Madhu", "Ali Maatouk", "Smita Krishnaswamy", "Leandros Tassiulas", "Menglin Yang", "Rex Ying"]
+affiliations = ["Yale University"]
+author_affiliations = [[1], [1], [1], [1], [1], [1], [1], [1]]
+equal_contribution = [1, 2]
+corresponding = [7]
+year = 2025
+venue = "NeurIPS"
+booktitle = "Advances in Neural Information Processing Systems 38"
+doi = "10.52202/085713-4774"
+topics = ["geometry", "llm"]
+paper = "https://proceedings.neurips.cc/paper_files/paper/2025/hash/d1e2f808a51842eedaf6ef0099d716c6-Abstract-Conference.html"
+pdf = "https://proceedings.neurips.cc/paper_files/paper/2025/file/d1e2f808a51842eedaf6ef0099d716c6-Paper-Conference.pdf"
+arxiv = "https://arxiv.org/abs/2505.24722"
+data = "https://huggingface.co/datasets/wikimedia/wikipedia"
+code = "https://github.com/Graph-and-Geometric-Learning/helm"
+website = "https://graph-and-geometric-learning.github.io/projects/helm"
+summary = "HELM-MiCE routes tokens to experts with different hyperbolic curvatures to capture how semantic relationships vary across a sentence."
+summary_zh = "HELM-MiCE 将词元分配给不同曲率双曲空间中的专家，刻画句子中多样的语义关系。"
+
+[comparison]
+metric = "Mean accuracy across five benchmarks · 1B parameters"
+metric_zh = "五项基准平均准确率 · 1B 参数"
+baseline = "DeepSeekV3 (1B)"
+baseline_score = 23.9
+score = 24.9
+table = 1
+source = "https://arxiv.org/pdf/2505.24722#page=8"

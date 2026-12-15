@@ -1,0 +1,28 @@
+name = "GeoSID"
+title = "GeoSID: Quantizer-Aware Geometric Shaping for Semantic IDs in Generative Recommendation"
+authors = ["Xinrong He", "Chenghao Wu", "Lianrong Chen", "Xuming Hu", "Menglin Yang"]
+affiliations = ["HKUST(GZ)"]
+author_affiliations = [[1], [1], [1], [1], [1]]
+equal_contribution = [1, 2]
+corresponding = [5]
+year = 2026
+venue = "EMNLP"
+booktitle = "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing"
+pages = "22156--22168"
+doi = "10.18653/2026.emnlp-main.960"
+topics = ["retrieval", "geometry"]
+paper = "https://aclanthology.org/2026.emnlp-main.960/"
+pdf = "https://aclanthology.org/2026.emnlp-main.960.pdf"
+website = "https://github.com/hexinrong122/GeoSID"
+data = "https://cseweb.ucsd.edu/~jmcauley/datasets/amazon/links.html"
+summary = "GeoSID reshapes item embeddings where each token is assigned, helping generative recommenders distinguish products with similar semantic IDs."
+summary_zh = "GeoSID 在量化器为每个词元分配编码的空间中调整商品表示，帮助生成式推荐模型区分语义 ID 相近的商品。"
+
+[comparison]
+metric = "Recall@10 on Beauty · RPG with OPQ-block shaping"
+metric_zh = "Beauty 上的 Recall@10 · RPG 采用 OPQ 分块正则化"
+baseline = "RPG"
+baseline_score = 7.63
+score = 8.25
+table = 2
+source = "https://aclanthology.org/2026.emnlp-main.960.pdf#page=7"

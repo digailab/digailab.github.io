@@ -1,0 +1,27 @@
+name = "LResNet"
+title = "Lorentzian Residual Neural Networks"
+authors = ["Neil He", "Menglin Yang", "Rex Ying"]
+affiliations = ["Yale University"]
+author_affiliations = [[1], [1], [1]]
+corresponding = [2]
+year = 2025
+venue = "KDD"
+booktitle = "Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1"
+pages = "436--447"
+doi = "10.1145/3690624.3709292"
+topics = ["geometry"]
+paper = "https://arxiv.org/abs/2412.14695"
+pdf = "https://arxiv.org/pdf/2412.14695"
+code = "https://github.com/Graph-and-Geometric-Learning/LResNet"
+website = "https://graph-and-geometric-learning.github.io/projects/lresnet"
+summary = "LResNet merges a layer’s input and output on the hyperboloid using a weighted Lorentzian centroid."
+summary_zh = "LResNet 用加权洛伦兹质心直接在双曲面上融合网络层的输入与输出，实现残差连接。"
+
+[comparison]
+metric = "Node classification accuracy on Squirrel · SGFormer"
+metric_zh = "Squirrel 节点分类准确率 · SGFormer"
+baseline = "Space Addition"
+baseline_score = 43.0
+score = 43.9
+table = 2
+source = "https://arxiv.org/pdf/2412.14695#page=7"

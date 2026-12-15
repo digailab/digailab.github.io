@@ -1,0 +1,30 @@
+name = "Discrete Tokens"
+title = "Discrete Tokenization for Multimodal LLMs: A Comprehensive Survey"
+authors = ["Jindong Li", "Yali Fu", "Jiahong Liu", "Linxiao Cao", "Wei Ji", "Menglin Yang", "Irwin King", "Ming-Hsuan Yang"]
+affiliations = ["HKUST(GZ)", "Jilin University", "The Chinese University of Hong Kong", "Nanjing University", "University of California, Merced"]
+author_affiliations = [[1], [2], [3], [1], [4], [1], [3], [5]]
+equal_contribution = [1, 2]
+corresponding = [6]
+year = 2026
+venue = "TPAMI"
+booktitle = "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+pages = "9093--9113"
+doi = "10.1109/TPAMI.2026.3676982"
+topics = ["llm"]
+paper = "https://arxiv.org/abs/2507.22920"
+pdf = "https://arxiv.org/pdf/2507.22920"
+website = "https://github.com/jindongli-Ai/LLM-Discrete-Tokenization-Survey"
+summary = "We compare eight ways to encode images, speech, graphs and other inputs as discrete tokens for language models."
+summary_zh = "我们对比了 8 种离散化方法，讨论如何将图像、语音和图结构等输入编码为语言模型可以处理的词元。"
+bibtex = """
+@article{li2026discrete,
+  title   = {{Discrete Tokenization for Multimodal LLMs: A Comprehensive Survey}},
+  author  = {Jindong Li and Yali Fu and Jiahong Liu and Linxiao Cao and Wei Ji and Menglin Yang and Irwin King and Ming-Hsuan Yang},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {48},
+  number  = {8},
+  pages   = {9093--9113},
+  year    = {2026},
+  doi     = {10.1109/TPAMI.2026.3676982}
+}
+"""

@@ -70,6 +70,7 @@ if (tools) {
       if (!card.hidden) count++;
     });
     $("#empty").hidden = count !== 0;
+    $("#projects .total").textContent = count;
     $("#count").textContent = chinese ? count + " 个项目" : count + (count === 1 ? " project" : " projects");
   }
 

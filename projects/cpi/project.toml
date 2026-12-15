@@ -1,0 +1,15 @@
+name = "CPI"
+title = "Curvature-Guided Parameter Initialization for Multi-Task Learning"
+authors = ["Linxiao Cao", "Zhipeng Zhou", "Xutao Huang", "Min Zhou", "Menglin Yang"]
+affiliations = ["HKUST(GZ)", "Nanyang Technological University", "Jinan-NTU Green Technology Research Institute", "Huawei Technologies Ltd."]
+author_affiliations = [[1], [2, 3], [1], [4], [1]]
+equal_contribution = [1, 2]
+corresponding = [5]
+year = 2026
+venue = "NeurIPS"
+booktitle = "Advances in Neural Information Processing Systems"
+topics = ["geometry"]
+paper = "https://neurips.cc/virtual/2026/loc/sydney/poster/152159"
+pdf = "https://luckiligent.github.io/assets/files/CPI_NeurIPS2026.pdf"
+summary = "CPI probes the curvature of each task’s loss to choose a starting point for the weights shared across tasks."
+summary_zh = "CPI 在训练前探测各任务损失函数的局部曲率，据此调整多任务模型的共享参数初值。"

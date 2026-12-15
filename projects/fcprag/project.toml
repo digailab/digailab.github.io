@@ -1,0 +1,28 @@
+name = "FCPRAG"
+title = "FCPRAG: Fusion-Controller Parametric Retrieval-Augmented Generation for Stable Multi-Passage LoRA Injection"
+authors = ["Jinchang Zhu", "Jindong Li", "Yi Ding", "Xiaojian Nie", "Rong Fu", "Shuangyong Song", "Haowei He", "Menglin Yang"]
+affiliations = ["HKUST(GZ)", "University of Macau", "Institute of Artificial Intelligence (TeleAI), China Telecom"]
+author_affiliations = [[1], [1], [1], [1], [2], [3], [3], [1]]
+corresponding = [8]
+year = 2026
+venue = "EMNLP Findings"
+booktitle = "Findings of the Association for Computational Linguistics: EMNLP 2026"
+pages = "31337--31356"
+doi = "10.18653/2026.findings-emnlp.1473"
+topics = ["retrieval", "llm"]
+paper = "https://aclanthology.org/2026.findings-emnlp.1473/"
+pdf = "https://aclanthology.org/2026.findings-emnlp.1473.pdf"
+arxiv = "https://arxiv.org/abs/2608.21750"
+code = "https://github.com/ReinerBRO/FCPRAG"
+data = "https://hotpotqa.github.io/"
+summary = "FCPRAG learns how much weight to give each retrieved passage when merging LoRA adapters for a question."
+summary_zh = "FCPRAG 针对每个问题学习如何分配权重，再把各检索段落对应的 LoRA 适配器合并起来。"
+
+[comparison]
+metric = "ComplexWebQuestions F1 · Llama-3-8B · Parametric-only"
+metric_zh = "ComplexWebQuestions F1 · Llama-3-8B · 仅注入参数"
+baseline = "PRAG"
+baseline_score = 43.08
+score = 50.63
+table = 2
+source = "https://aclanthology.org/2026.findings-emnlp.1473.pdf#page=6"

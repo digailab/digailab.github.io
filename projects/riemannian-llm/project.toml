@@ -1,0 +1,50 @@
+name = "rLLM"
+title = "Riemannian Large Language Modeling"
+authors = ["Shu Xu", "Jiahong Liu", "Wenhao Zhuang", "Jiabao Li", "Yefan Wang", "Ming Sun", "Menglin Yang"]
+affiliations = ["HKUST(GZ)", "The Chinese University of Hong Kong", "Peking University", "Tsinghua University", "Kuaishou Technology"]
+author_affiliations = [[1], [2], [5], [3], [4], [5], [1]]
+corresponding = [7]
+pages = "44427--44440"
+topics = ["geometry", "llm"]
+summary = "rLLM lets the context determine which embedding dimensions matter most when scoring the next token."
+summary_zh = "rLLM 根据当前上下文调整嵌入向量各维的权重，用于预测下一个词元。"
+year = 2026
+venue = "EMNLP Findings"
+booktitle = "Findings of the Association for Computational Linguistics: EMNLP 2026"
+doi = "10.18653/2026.findings-emnlp.2087"
+paper = "https://aclanthology.org/2026.findings-emnlp.2087/"
+pdf = "https://aclanthology.org/2026.findings-emnlp.2087.pdf"
+bibtex = '''
+@inproceedings{xu-etal-2026-riemannian,
+    title = "{R}iemannian Large Language Modeling",
+    author = "XU, Shu  and
+      Liu, Jiahong  and
+      Zhuang, Wenhao  and
+      li, Jiabao  and
+      Wang, Yefan  and
+      Sun, Ming  and
+      Yang, Menglin",
+    editor = "Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Jessy  and
+      Elliott, Desmond",
+    booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2026",
+    month = oct,
+    year = "2026",
+    address = "Budapest, Hungary",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.findings-emnlp.2087/",
+    doi = "10.18653/2026.findings-emnlp.2087",
+    pages = "44427--44440",
+    ISBN = "979-8-89176-462-0"
+}
+'''
+
+[comparison]
+metric = "ChatCORE after RL · 3.8B"
+metric_zh = "强化学习后的 ChatCORE · 3.8B"
+baseline = "Standard head"
+baseline_score = 44.8
+score = 47.8
+table = 2
+source = "https://aclanthology.org/2026.findings-emnlp.2087.pdf#page=7"

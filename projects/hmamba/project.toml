@@ -1,0 +1,42 @@
+name = "HMamba"
+title = "HMamba: Hyperbolic Mamba for Sequential Recommendation"
+authors = ["Qianru Zhang", "Honggang Wen", "Wei Yuan", "Crystal Chen", "Menglin Yang", "Siu-Ming Yiu", "Hongzhi Yin"]
+affiliations = ["The University of Hong Kong", "The University of Queensland", "Boston University", "The Hong Kong University of Science and Technology"]
+author_affiliations = [[1], [1], [2], [3], [4], [1], [2]]
+corresponding = [5, 6, 7]
+year = 2026
+venue = "ACM TOIS"
+booktitle = "ACM Transactions on Information Systems"
+pages = "1--27"
+doi = "10.1145/3811405"
+topics = ["retrieval", "geometry"]
+paper = "https://arxiv.org/abs/2505.09205"
+pdf = "https://arxiv.org/pdf/2505.09205"
+code = "https://github.com/CoderPowerBeyond/HMamba"
+data = "https://grouplens.org/datasets/movielens/1m/"
+summary = "HMamba tracks how interests change over time while using hyperbolic geometry to relate individual items to broader preferences."
+summary_zh = "HMamba 用双曲几何刻画具体物品与上层兴趣类别的联系，同时跟踪用户偏好随时间的变化。"
+bibtex = """
+@article{hmamba2026,
+  title     = {{HMamba: Hyperbolic Mamba for Sequential Recommendation}},
+  author    = {Qianru Zhang and Honggang Wen and Wei Yuan and Crystal Chen and Menglin Yang and Siu-Ming Yiu and Hongzhi Yin},
+  journal   = {ACM Transactions on Information Systems},
+  year      = {2026},
+  volume    = {44},
+  number    = {5},
+  articleno = {106},
+  numpages  = {27},
+  pages     = {1--27},
+  doi       = {10.1145/3811405},
+  url       = {https://doi.org/10.1145/3811405}
+}
+"""
+
+[comparison]
+metric = "HR@10 on MovieLens 1M · HMamba-Full"
+metric_zh = "MovieLens 1M 上的 HR@10 · HMamba-Full"
+baseline = "Mamba4Rec"
+baseline_score = 31.21
+score = 32.65
+table = 4
+source = "https://arxiv.org/pdf/2505.09205#page=17"

@@ -1,0 +1,15 @@
+name = "GeoPMR"
+title = "GeoPMR: Preserving Relational and Hierarchical Geometry in Multimodal Molecular Representation Learning"
+authors = ["Lusheng Li", "Menglin Yang"]
+affiliations = ["University of Nebraska Medical Center", "HKUST(GZ)"]
+author_affiliations = [[1], [2]]
+corresponding = [2]
+year = 2026
+venue = "NeurIPS"
+booktitle = "Advances in Neural Information Processing Systems"
+topics = ["geometry"]
+paper = "https://neurips.cc/virtual/2026/loc/sydney/poster/152380"
+code = "https://github.com/lulu-beta/GeoPMR"
+data = "https://zenodo.org/records/23905040"
+summary = "GeoPMR learns how compounds relate within each molecular and cellular view and uses hyperbolic space to organize the views by level."
+summary_zh = "GeoPMR 从分子结构和细胞表型等不同模态中学习化合物之间的关系，再用双曲空间刻画模态之间的层次。"

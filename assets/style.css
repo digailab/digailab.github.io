@@ -71,6 +71,7 @@ nav a { padding-block: 12px; }
 
 /* Research areas */
 .block { padding-block: 54px 62px; }
+.total { font-weight: 530; font-size: .54em; color: var(--soft); vertical-align: .2em; letter-spacing: -.02em; margin-inline-start: .2em; }
 .section-title,.view-all,.area span,.card,.card h3 a { display: flex; align-items: center; }
 .section-title { justify-content: space-between; gap: 16px; }
 .block h2 { font-size: clamp(31px,2.6vw,40px); font-weight: 625; }
