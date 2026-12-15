@@ -41,30 +41,84 @@ updateIndex();
 
 function enlargeFigures() {
   const dialog = element("dialog", "lightbox");
-  const close = element("button", "", "×");
-  const full = element("img");
-  close.setAttribute("aria-label", zh ? "关闭" : "Close");
+  const tools = element("div", "viewer-tools");
   const viewport = element("div", "image-viewport");
+  const full = element("img");
+  const source = element("a", "image-source", zh ? "查看原图" : "Open image");
+  source.target = "_blank";
+  source.rel = "noopener";
+  const minus = element("button", "", "−");
+  const plus = element("button", "", "+");
+  const close = element("button", "", "×");
+  const level = element("button", "zoom-level");
+  for (const [button, label] of [[minus, zh ? "缩小" : "Zoom out"], [plus, zh ? "放大" : "Zoom in"],
+    [close, zh ? "关闭" : "Close"], [level, zh ? "适合窗口" : "Fit to window"]]) {
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
+  let zoom;
+  function magnify(value) {
+    const ratio = value / zoom;
+    const x = viewport.scrollLeft + viewport.clientWidth / 2;
+    const y = viewport.scrollTop + viewport.clientHeight / 2;
+    zoom = value;
+    full.style.width = (value * 100) + "%";
+    level.textContent = (value * 100) + "%";
+    minus.disabled = value <= 1;
+    plus.disabled = value >= 4;
+    viewport.scrollTo(x * ratio - viewport.clientWidth / 2, y * ratio - viewport.clientHeight / 2);
+  }
+  minus.onclick = () => magnify(zoom - .5);
+  plus.onclick = () => magnify(zoom + .5);
+  level.onclick = () => magnify(1);
+  close.onclick = () => dialog.close();
+  full.onclick = () => magnify(zoom < 2 ? 2 : 1);
   viewport.tabIndex = 0;
+  tools.append(source, minus, level, plus, close);
   viewport.append(full);
-  dialog.append(close, viewport);
+  dialog.append(tools, viewport);
   document.body.append(dialog);
   dialog.addEventListener("click", e => {
-    if (e.target !== full) dialog.close();
+    if (e.target === dialog) dialog.close();
   });
   for (const image of document.querySelectorAll(".manuscript figure img")) {
     const button = element("button", "diagram");
-    button.setAttribute("aria-label", (zh ? "放大查看 " : "Enlarge ") + image.alt);
+    const label = (zh ? "放大查看 " : "Enlarge ") + image.alt;
+    button.setAttribute("aria-label", label);
+    button.setAttribute("aria-haspopup", "dialog");
     image.replaceWith(button);
     button.append(image);
     button.addEventListener("click", () => {
-      full.src = image.src;
+      source.href = full.src = image.src;
       full.alt = image.alt;
       dialog.setAttribute("aria-label", image.alt);
       dialog.showModal();
-      viewport.scrollLeft = 0;
+      zoom = 1;
+      magnify(innerWidth < 600 ? 2 : 1);
+      viewport.scrollTo(0, 0);
+      close.focus();
     });
   }
+}
+
+function attachSnapshot(figure, snapshot, chartNodes) {
+  // A matching filename links the data and the printed table without duplicating either.
+  const image = snapshot?.matches("figure") && snapshot.querySelector("img");
+  if (!image || image.src.split("/").pop().split(".")[0] !== figure.dataset.table) return;
+  const modes = element("div", "result-modes");
+  const printed = element("button", "", zh ? "论文原表" : "Paper table");
+  const chart = element("button", "", zh ? "对比模型" : "Compare models");
+  modes.append(printed, chart);
+  function showPaper(on) {
+    for (const node of chartNodes) node.hidden = on;
+    snapshot.hidden = !on;
+    printed.setAttribute("aria-pressed", String(on));
+    chart.setAttribute("aria-pressed", String(!on));
+  }
+  printed.onclick = () => showPaper(true);
+  chart.onclick = () => showPaper(false);
+  figure.querySelector("figcaption").after(modes, snapshot);
+  showPaper(true);
 }
 
 // The Markdown table stays readable without JS and is the sole source of chart data.
@@ -96,6 +150,7 @@ function compare(figure) {
   const details = element("details");
   details.append(element("summary", "", zh ? "展开或收起完整数据表" : "Full results table"), table.parentElement);
   table.classList.add("paired");
+  attachSnapshot(figure, figure.nextElementSibling, [plot, controls, unit]);
   figure.append(controls, unit, plot, details);
 
   function show() {

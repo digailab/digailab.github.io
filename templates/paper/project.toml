@@ -22,6 +22,8 @@ doi = "10.52202/085713-0992"
 summary = "HypLoRA tunes language models in hyperbolic space to capture hierarchies among tokens."
 summary_zh = "HypLoRA 在双曲空间中微调语言模型，捕捉词元之间的层次关系。"
 
+# equal_contribution = [1, 2]
+# website = "https://example.org/project/"
 # data = "https://example.org/data/"
 # demo = "https://example.org/demo/"
 # 默认引用自动生成。若需要，取消下面四行注释后替换整条引文。

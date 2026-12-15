@@ -85,7 +85,7 @@ class PaperMarkdownTests(unittest.TestCase):
             self.assertIn("<thead><tr><th>A</th><th>B</th></tr></thead>", html)
             self.assertIn("<tbody><tr><td><strong>X</strong></td><td>16</td></tr></tbody>", html)
         self.assertNotIn("<figure", inline)
-        self.assertIn('<figure class="results-table"><figcaption>Scores</figcaption>', linked)
+        self.assertIn('<figure class="results-table" data-table="scores"><figcaption>Scores</figcaption>', linked)
         for bad in ("| H |\n| --- |\n| x | y |", "[A](tables/missing.md)", "[A](tables/../test.md)"):
             with self.subTest(body=bad), self.assertRaises(ValueError):
                 self.page(bad)

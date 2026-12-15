@@ -59,24 +59,42 @@ html { scroll-padding-top: 71px; }
 .manuscript section:has(>.chart) { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 50px; }
 .manuscript .chart { grid-column: 2; grid-row: 1 / span 10; margin: 0; align-self: center; padding: 24px; background: var(--light); border-color: #dee8fb; color: var(--ink); }
 .manuscript .chart figcaption { margin-bottom: 23px; }
-.manuscript .chart-row { grid-template-columns: 73px 1fr 52px; gap: 9px; }
+.manuscript .chart-row { grid-template-columns: 7.2em 1fr 4.6em; gap: 9px; }
+.manuscript .chart-row b { white-space: nowrap; }
 .manuscript .track { background: #e4ebf8; }
 .manuscript .track i { background: #96accb; }
 .manuscript .chart-row:last-child i { background: linear-gradient(90deg,#3766db,#267bec); }
 .manuscript .chart-row:last-child b { color: var(--accent); font-weight: 700; }
 .manuscript figure:not(.chart) { margin: 28px 0; }
-.manuscript figure img { display: block; width: 100%; max-height: 560px; object-fit: contain; }
+.manuscript figure img { display: block; width: 100%; max-height: 680px; object-fit: contain; }
+.manuscript .diagram:has(img[src$=".png"]) { border: 1px solid var(--line); padding: clamp(9px,1.5vw,23px); border-radius: 12px; }
+.manuscript .diagram:hover { outline: 1px solid #9db6df; border-radius: 12px; }
+.manuscript p code, .manuscript li code { color: #164086; background: var(--light); border-radius: 4px; padding: 2px 5px; overflow-wrap: anywhere; font-size: .9em; }
+.manuscript a { overflow-wrap: anywhere; }
+.manuscript figure img[src$=".png"] { background: white; }
+.manuscript .diagram::after { content: "⤢"; position: absolute; bottom: 1px; right: 1px; color: var(--accent); font-size: 18px; line-height: 22px; width: 23px; background: #f2f6ffed; border-radius: 6px; }
 .manuscript figure img[src$="/equation.svg"] { height: 65px; }
 .manuscript figure:has(img[src$="/equation.svg"]) { padding: 17px 10px; border-block: 1px solid var(--line); }
 .manuscript figure :is(img,.diagram)+figcaption { margin: 12px auto 0; color: #536681; font-size: 14px; line-height: 1.6; text-align: center; }
 .figure-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; margin: 30px 0; }
 .manuscript .figure-pair figure { margin: 0; }
 .diagram { position: relative; cursor: zoom-in; display: block; width: 100%; }
-.lightbox { max-width: 95vw; max-height: 92vh; padding: 53px 20px 20px; border: 0; border-radius: 16px; color: var(--ink); }
-.lightbox::backdrop { background: #041931aa; }
-.lightbox button { position: absolute; top: 8px; right: 15px; font-size: 28px; width: 42px; height: 42px; }
-.image-viewport { max-width: 89vw; overflow: auto; }
-.lightbox img { display: block; width: clamp(710px,87vw,1300px); object-fit: contain; max-height: 76vh; }
+.lightbox { width: min(94vw,1390px); max-height: 95dvh; padding: 0; border: 0; border-radius: 15px; color: var(--ink); }
+.lightbox::backdrop { background: #041931b8; }
+body:has(.lightbox[open]) { overflow: hidden; }
+.viewer-tools { padding: 9px 16px; display: flex; align-items: center; gap: 5px; background: var(--light,#f3f7ff); }
+.viewer-tools button { width: 39px; height: 39px; font-size: 23px; border-radius: 7px; color: var(--navy); }
+.viewer-tools button:hover { background: #e1ebff; }
+.viewer-tools button:disabled { color: #98a8bf; cursor: default; }
+.viewer-tools .zoom-level { width: 56px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.image-source { color: var(--blue); font-size: 14px; font-weight: 550; margin-right: auto; }
+.image-viewport { max-height: 79dvh; overflow: auto; overscroll-behavior: contain; }
+.lightbox img { display: block; height: auto; cursor: zoom-in; }
+.result-modes { display: flex; gap: 5px; margin-top: 16px; font-size: 14px; }
+.result-modes button { border: 1px solid var(--line); border-radius: 7px; padding: 6px 14px; color: var(--navy); font-weight: 550; }
+.result-modes [aria-pressed="true"] { color: white; border-color: var(--ink); background: var(--ink); }
+.manuscript .results-table figure { margin: 20px auto; }
+.manuscript .results-table figure figcaption { color: var(--soft); font-size: 14px; line-height: 1.5; font-weight: 400; }
 .table-scroll { width: 100%; max-width: 100%; overflow-x: auto; margin-block: 16px; scrollbar-width: thin; }
 .manuscript table { font-size: 14px; border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; color: #263d5a; }
 .manuscript th,.manuscript td { text-align: left; white-space: nowrap; padding: 10px 13px; border-bottom: 1px solid var(--line); }
@@ -122,7 +140,7 @@ html { scroll-padding-top: 71px; }
   .paper-links a { font-size: 14px; padding: 10px 13px; }
   .manuscript section:has(>.chart) { display: block; }
   .manuscript .chart { margin-top: 24px; }
-  .manuscript .chart-row { grid-template-columns: 80px 1fr 52px; }
+  .manuscript .chart-row { grid-template-columns: 7.1em 1fr 4.7em; }
   .paper-column { width: 90%; }
   .byline { font-size: 15px; }
   .institutions { font-size: 12px; }
@@ -141,13 +159,17 @@ html { scroll-padding-top: 71px; }
   .paper-links { margin-top: 18px; gap: 6px; }
   .paper-links a { padding: 9px 11px; gap: 5px; font-size: 13px; }
   .paper-links .icon { width: 16px; height: 16px; }
+  .paper-links:has(a:nth-child(5)) a { padding: 9px 8px; }
+  .paper-links:has(a:nth-child(5)) .icon { width: 14px; }
+  .paper-links:has(a:nth-child(5)) { max-width: 450px; margin-inline: auto; }
   .paper-art { position: static; display: block; margin: 10px auto 0; width: min(87%,330px); aspect-ratio: 68/53; height: auto; }
   .index-inner { gap: 10px; min-height: 54px; }
   .section-picker { display: flex; align-items: center; white-space: nowrap; gap: 12px; font-size: 13px; font-weight: 500; color: var(--soft); }
   .section-picker select { width: auto; font: 600 14px Inter, sans-serif; color: var(--accent); appearance: auto; padding-inline: 3px; max-width: 48vw; border: 0; }
   .section-picker+.anchors { display: none; }
-  .diagram::after { content: "⤢"; color: var(--blue); position: absolute; right: 0; bottom: 0; font-size: 16px; line-height: 24px; width: 24px; background: #ffffffde; border-radius: 5px; }
-  .lightbox { padding: 46px 8px 8px; }
+  .manuscript .diagram::after { font-size: 14px; width: 17px; line-height: 17px; }
+  .viewer-tools { padding: 6px; gap: 2px; }
+  .result-modes button { font-size: 13px; padding: 6px 10px; }
   .plot-unit { font-size: 12px; }
   .paper .citation-head { gap: 8px; }
   .manuscript pre { font-size: 12px; padding: 15px; }
@@ -168,10 +190,11 @@ html { scroll-padding-top: 71px; }
   .paper #copy { font-size: 13px; }
 }
 @media(max-width:390px) {
+  .paper-links:has(a:nth-child(5)) { max-width: 290px; }
   .paper-links a { padding: 10px 8px; gap: 4px; }
   .byline { font-size: 13.5px; }
   .anchors { gap: 16px; }
-  .manuscript .chart-row { grid-template-columns: 65px 1fr 45px; }
+  .manuscript .chart-row { grid-template-columns: 6.9em 1fr 4.6em; }
   .manuscript .chart figcaption,.manuscript .chart-row { font-size: 13px; }
   .benchmark { grid-template-columns: 78px 1fr 40px; }
 }
@@ -182,7 +205,7 @@ html { scroll-padding-top: 71px; }
   .manuscript .chart { padding: 14px; }
 }
 @media print {
-  header, footer, .paper-index, .plot-controls, .scores, .plot-unit, #copy, .paper-end, .diagram::after { display: none !important; }
+  header, footer, .paper-index, .plot-controls, .scores, .plot-unit, .result-modes, #copy, .paper-end, .diagram::after { display: none !important; }
   .paper-column { width: 100%; }
   .manuscript figure { break-inside: avoid; }
   .results-table { padding: 6px; }

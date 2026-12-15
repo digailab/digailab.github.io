@@ -1,16 +1,27 @@
 name = "PCB-Bench"
 title = "PCB-Bench: Benchmarking LLMs for Printed Circuit Board Placement and Routing"
 authors = ["Jindong Li", "Lianrong Chen", "Bin Yang", "Jiadong Zhu", "Ying Wang", "Yuzhe Ma", "Menglin Yang"]
+affiliations = ["HKUST(GZ)"]
+author_affiliations = [[1], [1], [1], [1], [1], [1], [1]]
+equal_contribution = [1, 2, 3, 4]
+corresponding = [7]
 year = 2026
 venue = "ICLR"
 booktitle = "The Fourteenth International Conference on Learning Representations"
 topics = ["agents", "llm"]
 paper = "https://proceedings.iclr.cc/paper_files/paper/2026/hash/051f3997af1dd65da8e14397b6a72f8e-Abstract-Conference.html"
+pdf = "https://proceedings.iclr.cc/paper_files/paper/2026/file/051f3997af1dd65da8e14397b6a72f8e-Paper-Conference.pdf"
 code = "https://github.com/digailab/PCB-Bench"
-page = "https://digailab.github.io/PCB-Bench/"
+website = "https://digailab.github.io/PCB-Bench/"
 summary = "PCB-Bench tests how well language models understand circuit board placement and routing."
 summary_zh = "PCB-Bench 评测语言模型对印制电路板元件布局和布线的理解能力。"
-method = "Can a model that knows circuit board design rules also interpret a real board layout? PCB-Bench pairs about 3,700 text questions with a separate set of roughly 500 questions that require both images and text. A third task asks models to infer what a board does from a design screenshot drawn from one of 174 real projects."
-method_zh = "了解电路板设计规则的模型，能读懂实际的布局图吗？PCB-Bench 收录了约 3,700 道文字题和约 500 道需要结合图文作答的题目。第三项任务取材于 174 个真实项目，要求模型仅凭设计软件截图判断电路板的功能。"
-results = "On text questions about routing, GPT-5 answered 99.16% of questions about general principles correctly and 90.17% of those about implementation details. These scores cover multiple-choice questions only. Interpreting layouts and describing a complete board require separate tests."
-results_zh = "在布线相关的文字题中，GPT-5 对总体设计原则和具体实现细节的回答准确率分别为 99.16% 和 90.17%。这两项成绩只涵盖单选题。模型能否读懂布局图、描述整块电路板的功能，还需通过另外两项任务来评估。"
+bibtex = '''
+@inproceedings{li2026pcbbench,
+  title     = {{PCB-Bench}: Benchmarking {LLMs} for Printed Circuit Board Placement and Routing},
+  author    = {Li, Jindong and Chen, Lianrong and Yang, Bin and Zhu, Jiadong and
+    Wang, Ying and Ma, Yuzhe and Yang, Menglin},
+  booktitle = {The Fourteenth International Conference on Learning Representations},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=Q5QLu7XTWx}
+}
+'''

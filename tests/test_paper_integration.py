@@ -114,7 +114,7 @@ class PaperArtifactTests(unittest.TestCase):
                     source = folder / "page.zh.md" if prefix else folder / "page.md"
                     if not source.exists():
                         source = folder / "page.md"
-                    content, toc = render(source.read_text(encoding="utf-8"), folder, p["slug"])
+                    content, toc = render(build.read_document(source)[1], folder, p["slug"])
                     if "comparison" in p:
                         chart = build.comparison(p, bool(prefix))
                         self.assertIn(chart, page)
@@ -124,7 +124,7 @@ class PaperArtifactTests(unittest.TestCase):
                         self.assertIn(f'href="#{anchor}">{escape(label)}</a>', page)
                     self.assertIn(f'href="{other}{route}"', page)
                     self.assertIn(escape(build.citation(p)), page)
-                    for key in p.keys() & {"paper", "pdf", "arxiv", "code", "data", "demo"}:
+                    for key in p.keys() & {"paper", "pdf", "arxiv", "code", "data", "demo", "website"}:
                         self.assertIn(f'href="{escape(p[key])}"', page)
                     self.assertIn('href="/assets/paper.css"', page)
                     self.assertIn('src="/assets/paper.js"', page)

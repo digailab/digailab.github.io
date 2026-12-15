@@ -107,7 +107,7 @@ class PublishedSiteTests(unittest.TestCase):
 
     def test_local_links_and_fragments(self):
         # A separate project site may share the organization's github.io host.
-        external = {p["page"] for p in self.projects if "page" in p}
+        external = {p[key] for p in self.projects for key in ("page", "website") if key in p}
         internal = {}
         for file, document in self.docs.items():
             base = build.ORIGIN + "/" + file.relative_to(build.OUT).as_posix()

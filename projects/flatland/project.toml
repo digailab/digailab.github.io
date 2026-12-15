@@ -1,20 +1,35 @@
 name = "FlatLand"
 title = "FlatLand: Personalized Graph Federated Learning via Tailored Lorentz Space"
-authors = ["Jiahong Liu", "Ram Samarth B B", "Xinyu Fu", "Menglin Yang", "Weixi Zhang", "Zhitao Ying", "Irwin King"]
+authors = ["Jiahong Liu", "Ram Samarth B B", "Xinyu Fu", "Menglin Yang", "Weixi Zhang", "Rex Ying", "Irwin King"]
+affiliations = ["CUHK", "Yale University", "Huawei Technologies", "HKUST(GZ)"]
+author_affiliations = [[1], [2], [3], [4], [3], [2], [1]]
+corresponding = [1, 7]
 year = 2026
 venue = "ICML"
 booktitle = "Proceedings of the 43rd International Conference on Machine Learning"
 pages = "75360--75393"
 topics = ["geometry"]
 paper = "https://proceedings.mlr.press/v306/liu26b.html"
+pdf = "https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26b/liu26b.pdf"
+arxiv = "https://arxiv.org/abs/2608.21096"
 code = "https://github.com/HUBERILT/FlatLand_ICML"
 distinction = "Oral"
 summary = "FlatLand lets clients train a graph model together while preserving local patterns."
 summary_zh = "FlatLand 让多个客户端共同训练图模型，同时保留各自图结构的特点。"
-method = "When clients hold graphs with different structures, averaging every model parameter can erase local patterns. FlatLand maps each graph into a hyperbolic space whose curvature fits that graph. Each client keeps the parameters that encode local differences and sends the shared parameters to the server for averaging."
-method_zh = "各客户端的图结构差异很大时，对所有模型参数取平均可能会抹去局部特征。FlatLand 为每张图选择合适的曲率，将其映射到相应的双曲空间中。每个客户端在本地保留刻画自身特点的参数，只把共享参数交给服务器求平均。"
-results = "With 20 clients on the Cora citation network, FlatLand classified 82.49% of nodes correctly, compared with 76.23% for its Euclidean variant. The gap narrowed to 1.93 percentage points when the same graph was split among 10 clients."
-results_zh = "将 Cora 引文网络划分给 20 个客户端时，FlatLand 的节点分类准确率为 82.49%，欧氏空间版本为 76.23%。将同一张图划分给 10 个客户端时，两者的差距缩小至 1.93 个百分点。"
+bibtex = '''
+@inproceedings{pmlr-v306-liu26b,
+  title     = {{FlatLand}: Personalized Graph Federated Learning via Tailored {Lorentz} Space},
+  author    = {Liu, Jiahong and B, Ram Samarth B and Fu, Xinyu and
+               Yang, Menglin and Zhang, Weixi and Ying, Zhitao and King, Irwin},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {306},
+  pages     = {75360--75393},
+  publisher = {PMLR},
+  year      = {2026},
+  url       = {https://proceedings.mlr.press/v306/liu26b.html}
+}
+'''
 
 [comparison]
 metric = "Node accuracy on Cora · 20 clients"
@@ -23,4 +38,4 @@ baseline = "FlatLand (E)"
 baseline_score = 76.23
 score = 82.49
 table = 4
-source = "https://arxiv.org/pdf/2608.21096#page=8"
+source = "https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26b/liu26b.pdf#page=8"

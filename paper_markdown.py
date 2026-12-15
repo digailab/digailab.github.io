@@ -132,7 +132,7 @@ def render(text: str, folder: Path, slug: str) -> tuple[str, list[tuple[str, str
             if not label.strip():
                 raise ValueError("A linked table needs a caption")
             table = _file(folder, ref, "table").read_text(encoding="utf-8")
-            html.append(f'<figure class="results-table"><figcaption>{_inline(label)}</figcaption>'
+            html.append(f'<figure class="results-table" data-table="{Path(ref).stem}"><figcaption>{_inline(label)}</figcaption>'
                         f'{_table(table.splitlines())}</figure>')
         else:
             block = [line]

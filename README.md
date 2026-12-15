@@ -10,9 +10,9 @@ Edit the bilingual summaries and labels in [research.toml](research.toml). Proje
 
 ## Add a publication
 
-- **Markdown project page** — Copy [the starter folder](templates/paper/) to `projects/<slug>/`. Replace the HypLoRA example in `project.toml`, `page.md` and `tables/results.md`. Translate `page.zh.md` or remove it to use English on both pages. See [HypLoRA](projects/hyplora/) for figures and shared results tables.
-- **Short project page** — Copy [the single-file template](templates/project.toml) to `projects/<slug>/project.toml`. Fill in the method and findings as in [HeLa-Mem](projects/hela-mem/).
-- **Existing project site** — Use the single-file template and set `page` to the public HTTPS URL as in [PCB-Bench](projects/pcb-bench/).
+Start with [one Markdown file](templates/new-project.md). Save it as `projects/<slug>/page.md` and replace the example metadata and article with your own. The site generates the project listing, paper page, navigation and citation. An optional `page.zh.md` contains just the translated body. English is the fallback.
+
+For a project with figures and data, [the folder template](templates/paper/) keeps the metadata in `project.toml` instead. Choose one metadata source per project. See [HeLa-Mem](projects/hela-mem/) for paper figures and [HypLoRA](projects/hyplora/) for shared tables with interactive comparisons. To keep a separate project site, link to it via `website`.
 
 Open a pull request against `main`. GitHub Actions checks contributions and publishes merged changes to GitHub Pages. Keep published folder names stable so incoming links continue to work.
 

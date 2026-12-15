@@ -29,8 +29,8 @@ def valid_url(value):
             and not re.search(r'[\s\\<>"]', value))
 
 
-CREDITS = {"affiliations", "author_affiliations", "corresponding"}
-OPTIONAL |= CREDITS | {"arxiv", "pdf"}
+CREDITS = {"affiliations", "author_affiliations", "corresponding", "equal_contribution"}
+OPTIONAL |= CREDITS | {"arxiv", "pdf", "website"}
 
 
 def validate_credits(p):
@@ -38,8 +38,9 @@ def validate_credits(p):
         return (isinstance(items, list) and items and
                 all(type(i) is int and 1 <= i <= size for i in items))
 
-    if "corresponding" in p and not indices(p["corresponding"], len(p["authors"])):
-        raise ValueError("Use 1-based author numbers in corresponding")
+    for field in ("corresponding", "equal_contribution"):
+        if field in p and not indices(p[field], len(p["authors"])):
+            raise ValueError(f"Use 1-based author numbers in {field}")
     if "affiliations" in p or "author_affiliations" in p:
         orgs = p.get("affiliations")
         refs = p.get("author_affiliations")
@@ -88,9 +89,22 @@ def validate(p, slug, markdown=False):
     validate_credits(p)
     if set(p["topics"]) - TOPICS.keys():
         raise ValueError(f"{slug} has an unknown topic")
-    for field in p.keys() & {"paper", "code", "demo", "data", "page", "arxiv", "pdf"}:
+    for field in p.keys() & {"paper", "code", "demo", "data", "page", "arxiv", "pdf", "website"}:
         if not valid_url(p[field]):
             raise ValueError(f"{slug} needs an HTTPS address for {field}")
+
+
+def read_document(path):
+    """Read a plain article or a single-file paper with TOML front matter."""
+    if path.is_symlink():
+        raise ValueError(f"Use a local Markdown file: {path}")
+    text = path.read_text(encoding="utf-8-sig")
+    if not text.startswith("+++\n"):
+        return None, text
+    header, closing, body = text[4:].partition("\n+++\n")
+    if not closing or path.name != "page.md":
+        raise ValueError(f"Use a closed +++ metadata block only in page.md: {path}")
+    return tomllib.loads(header), body
 
 
 def load_projects():
@@ -102,9 +116,15 @@ def load_projects():
         path = folder / "project.toml"
         if folder.is_symlink() or path.is_symlink():
             raise ValueError(f"Use local project files: {folder}")
-        with path.open("rb") as source:
-            project = tomllib.load(source)
-        markdown = (folder / "page.md").is_file()
+        article = folder / "page.md"
+        markdown = article.is_file()
+        project = read_document(article)[0] if markdown else None
+        if project is not None and path.exists():
+            raise ValueError(f"{slug}: keep metadata in either page.md or project.toml")
+        if project is None:
+            if not path.is_file():
+                raise ValueError(f"{slug}: missing +++ metadata block or project.toml")
+            project = tomllib.loads(path.read_text(encoding="utf-8"))
         if not markdown and (folder / "page.zh.md").exists():
             raise ValueError(f"{slug} needs page.md alongside page.zh.md")
         validate(project, slug, markdown)
@@ -255,12 +275,16 @@ def credits(p, zh):
         refs = []
         if "author_affiliations" in p:
             refs = list(map(str, p["author_affiliations"][i-1]))
+        if i in p.get("equal_contribution", []):
+            refs.append("†")
         if i in p.get("corresponding", []):
             refs.append("*")
         marker = f'<sup>{",".join(refs)}</sup>' if refs else ""
         authors.append(f'<span>{escape(name)}{marker}</span>')
     orgs = [f'<span><sup>{i}</sup>{escape(name)}</span>'
             for i, name in enumerate(p.get("affiliations", []), 1)]
+    if p.get("equal_contribution"):
+        orgs.append("<span><sup>†</sup>" + ("共同贡献" if zh else "Equal contribution") + "</span>")
     if p.get("corresponding"):
         orgs.append("<span><sup>*</sup>" + ("通讯作者" if zh else "Corresponding author") + "</span>")
     affiliations = '<p class="institutions">' + " ".join(orgs) + "</p>" if orgs else ""
@@ -270,9 +294,7 @@ def credits(p, zh):
 def paper_html(p, home, zh):
     folder = ROOT / "projects" / p["slug"]
     src = folder / "page.zh.md" if zh and (folder / "page.zh.md").exists() else folder / "page.md"
-    if src.is_symlink():
-        raise ValueError(f"Expected regular Markdown file: {src}")
-    body, toc = render(src.read_text(encoding="utf-8"), folder, p["slug"])
+    body, toc = render(read_document(src)[1], folder, p["slug"])
     if "comparison" in p:
         body = body.replace("</section>", comparison(p, zh) + "</section>", 1)
     cite = "引用" if zh else "Citation"
@@ -280,7 +302,8 @@ def paper_html(p, home, zh):
     authors, affiliations = credits(p, zh)
     links = [("pdf" if "pdf" in p else "paper", "Paper", "论文", "paper"),
              ("code", "Code", "代码", "github"), ("arxiv", "arXiv", "arXiv", "link"),
-             ("data", "Data", "数据", "link"), ("demo", "Demo", "演示", "link")]
+             ("data", "Data", "数据", "link"), ("demo", "Demo", "演示", "link"),
+             ("website", "Project site", "原项目站", "globe")]
     return template(
         "paper", home=home, hero=p.get("hero", p["cover"]), content=body,
         name=escape(p["name"]), title=escape(p["title"].removeprefix(p["name"] + ": ")),

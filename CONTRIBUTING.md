@@ -1,16 +1,29 @@
-# 把论文加入 DIGAI Lab 主页
+# 在 DIGAI Lab 主页添加论文
 
-在[主页仓库](https://github.com/digailab/digailab.github.io)从 `main` 新建分支。没有写入权限时，先 Fork 到自己的账号。每篇论文放在一个 `projects/<slug>/` 目录里。将 `<slug>` 换成简短、唯一的英文项目名，只用小写字母、数字和连字符，例如 `psi-rag`。发布后保留目录名，原链接就能一直使用。
+**只交一个 Markdown 文件就能发布项目。** 网站会从文件中读取论文信息，自动生成首页条目、项目页、章节目录、资源按钮和 BibTeX。代码和格式由主页仓库维护。
 
-| 适用情况 | 复制的模板 | 参考项目 |
-| --- | --- | --- |
-| 用 Markdown 介绍方法、插图和实验 | [完整目录](templates/paper/) | [HypLoRA](projects/hyplora/) |
-| 用两段文字简要介绍工作 | [单个文件](templates/project.toml) | [HeLa-Mem](projects/hela-mem/project.toml) |
-| 已有独立网站，从主页直接跳转 | [单个文件](templates/project.toml) | [PCB-Bench](projects/pcb-bench/project.toml) |
+## 直接在 GitHub 上添加
 
-## 新建 Markdown 项目页
+1. 打开[单文件模板](templates/new-project.md)，点 **Raw** 并复制全文。模板以 HypLoRA 为例。
+2. 在[主页仓库的 projects 目录](https://github.com/digailab/digailab.github.io/tree/main/projects)选择 **Add file → Create new file**。用小写英文字母、数字和连字符给项目命名，例如输入 `my-paper/page.md`。没有写入权限时可以先 Fork。
+3. 粘贴模板，把两行 `+++` 之间的 TOML 论文信息和下方正文换成自己的内容。可删除没有的 `code`。项目名和论文网址要与已有项目区分开。
+4. 在新分支提交，向 `main` 发起 Pull Request。GitHub Actions 会检查元数据、图片、章节和链接。合并后，项目页自动发布到 `https://digailab.github.io/projects/my-paper/`。
 
-在仓库根目录运行以下命令，先把 `my-project` 换成尚未使用的目录名。
+项目目录名决定网址，发布后请保持不变。英语正文是默认内容。中文译文可随时补充到同目录的 `page.zh.md`，直接从 `## 概览 {#overview}` 开始，保留相同章节锚点即可。中英文共用作者、链接和实验数据。
+
+## 在已有项目上修改
+
+- **改正文**。编辑 `page.md` 或 `page.zh.md`。可对照 [HeLa-Mem](projects/hela-mem/page.md) 的案例、原图和消融表，或 [HypLoRA](projects/hyplora/page.md) 的交互结果。
+- **改作者、标题或资源链接**。若目录中有 `project.toml`，在其中维护论文信息。否则编辑 `page.md` 开头的 `+++` 区块。两种方式选一种。
+- **加入原文截图**。截取完整图片或表格，保留图例、坐标轴、单位与表头。将有权公开的图片放进 `assets/` 目录，图注注明原文图号和来源页。读者可以点击放大。
+
+```md
+![记忆图与检索模块的关系](assets/architecture.png "[论文图 3，第 3 页](https://aclanthology.org/2026.acl-long.625.pdf#page=3) · 两种记忆共同提供回答依据。")
+```
+
+## 按目录复制模板
+
+如果论文配图和表格较多，可以选择[完整模板](templates/paper/)把元数据和正文分开存放。以下命令在仓库根目录运行，先把 `my-project` 换成尚未使用的目录名。
 
 ```sh
 cp -R templates/paper projects/my-project
@@ -23,12 +36,13 @@ cp -R templates/paper projects/my-project
 | [project.toml](templates/paper/project.toml) | 项目名、正式标题、作者、年份、会议或期刊、研究方向、论文链接和一句英文简介 |
 | [page.md](templates/paper/page.md) | 英文正文，介绍研究问题、方法和结果 |
 | [tables/results.md](templates/paper/tables/results.md) | 中英文共用的对比数据。如不需要，删除表格及正文中引用它的链接 |
-| [page.zh.md](templates/paper/page.zh.md) | 中文正文。如暂时没有翻译，删除此文件，中文页会显示英文正文 |
+| [page.zh.md](templates/paper/page.zh.md) | 中文正文。若暂时没有翻译，不提交这个示例文件即可 |
 
 `project.toml` 的必填字段为 `name`、`title`、`authors`、`year`、`venue`、`booktitle`、`topics`、`paper`、`summary`。按正式论文顺序填写作者，年份用整数。`venue` 填简称，`booktitle` 填用于引用的全称。`topics` 从 `agents`（智能体世界模型）、`llm`（大语言模型）、`retrieval`（检索与推荐）、`geometry`（几何学习） 中至少选一个。
 
 - 可补充中文简介 `summary_zh`、报告类型 `distinction`、`doi` 和公开的 HTTPS 链接 `pdf`、`arxiv`、`code`、`data`、`demo`。
 - `affiliations` 和 `author_affiliations` 成对填写。每位作者对应一个单位编号列表。例如 `[[1], [1, 2]]` 表示第一位作者来自单位 1，第二位来自单位 1 和 2。`corresponding = [1]` 表示第一位作者是通讯作者。两套编号都从 1 开始。
+- 有共同一作时可用 `equal_contribution = [1, 2]` 标注。另有独立项目站时，用 `website` 添加原站按钮，例如 [PCB-Bench](projects/pcb-bench/project.toml)。
 - 网站自动生成题头和引用。可用 `bibtex` 覆盖默认引文。正文无需重复标题和引用，也无需在 TOML 填写 `method` 或 `results`。
 
 ### 写正文
@@ -60,13 +74,13 @@ cp -R templates/paper projects/my-project
 [算术推理准确率](tables/results.md)
 ```
 
-要生成交互式对比图，参考 [HypLoRA 的算术推理表](projects/hyplora/tables/arithmetic.md)。前三列依次为 `Model`、`Method` 和 `Params (%)`，之后每列对应一个任务。每个模型用相邻两行列出基线和新方法。分数填 0 到 100 的数字，单位写在表头。正文请注明数据集、评价指标和原论文表格链接。
+要生成交互式对比图，参考 [HypLoRA 的算术推理表](projects/hyplora/tables/arithmetic.md)。前三列依次为 `Model`、`Method` 和 `Params (%)`，之后每列对应一个任务。每个模型用相邻两行列出基线和新方法。分数填 0 到 100 的数字，单位写在表头。正文请注明数据集、评价指标和原论文表格链接。如果紧接着插入同名原表截图，例如 `assets/results.png`，读者就能在原表与交互图之间切换。
 
 [HypLoRA 的配置](projects/hyplora/project.toml)还示范了如何在概览旁显示一组核心结果。将可选的 `[comparison]` 表放在 TOML 文件末尾，填写指标、两种方法的分数和出处。用 `metric_zh` 提供中文指标名。
 
-## 简介页或已有网站
+## 兼容旧版简介页和站外链接
 
-这两种方式都只需把[单文件模板](templates/project.toml)保存为 `projects/<slug>/project.toml`，替换示例信息。
+建议新项目统一使用 Markdown。旧版项目仍可把[单文件模板](templates/project.toml)保存为 `projects/<slug>/project.toml`，替换示例信息。
 
 - **简介页**保留 `page` 行的注释，填写 `booktitle`、`method` 和 `results`。中文译文和百分制对比图可选。
 - **已有网站**取消 `page` 行的注释，填入公开的 HTTPS 地址。首页卡片直接跳转到该网站。

@@ -114,8 +114,8 @@ input::placeholder { color: var(--soft); }
 .tools[hidden]+.sr+.cards { margin-top: 26px; }
 .card { padding: 24px 0; gap: clamp(18px,2.5vw,36px); border-bottom: 1px solid #e7ebf1; }
 .card:last-child { border: 0; padding-bottom: 0; }
-.visual { display: block; overflow: hidden; border-radius: 9px; width: 16%; min-width: 165px; flex: none; background: #eff5ff; }
-.visual img { display: block; width: 100%; height: auto; aspect-ratio: 1.92; object-fit: cover; transition: transform .35s; }
+.visual { display: block; overflow: hidden; border-radius: 9px; width: 16%; min-width: 165px; flex: none; background: linear-gradient(120deg,#f6f9ff,#e8f0ff); }
+.visual img { display: block; width: 100%; height: auto; aspect-ratio: 1.74; object-fit: contain; transition: transform .35s; }
 .card:hover img { transform: scale(1.04); }
 .info { display: grid; flex: 1; grid-template-columns: 1fr auto; column-gap: 26px; row-gap: 5px; }
 .metadata,.publication { gap: 9px; font-weight: 610; color: var(--blue); font-size: 13px; min-height: 22px; }
