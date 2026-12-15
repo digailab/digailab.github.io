@@ -14,8 +14,8 @@ pdf = "https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26b/liu2
 arxiv = "https://arxiv.org/abs/2608.21096"
 code = "https://github.com/HUBERILT/FlatLand_ICML"
 distinction = "Oral"
-summary = "FlatLand lets clients train a graph model together while preserving local patterns."
-summary_zh = "FlatLand 让多个客户端共同训练图模型，同时保留各自图结构的特点。"
+summary = "Clients share graph model weights while learning a curvature that fits each local graph."
+summary_zh = "各客户端共享一部分图模型权重，同时为自己的图单独学习合适的空间曲率。"
 bibtex = '''
 @inproceedings{pmlr-v306-liu26b,
   title     = {{FlatLand}: Personalized Graph Federated Learning via Tailored {Lorentz} Space},

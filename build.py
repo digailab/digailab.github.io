@@ -19,7 +19,8 @@ PI = "https://yangmenglinsite.github.io/"
 TOPICS = tomllib.loads((ROOT / "research.toml").read_text(encoding="utf-8"))
 REQUIRED = {"name", "title", "authors", "year", "venue", "paper", "topics", "summary"}
 HOSTED = {"method", "results", "booktitle"}
-OPTIONAL = {"page", "code", "demo", "data", "distinction", "bibtex", "comparison", "doi", "pages",
+RESOURCE_LINKS = {"code", "related_code", "restricted_code", "reading_list"}
+OPTIONAL = {"page", "demo", "data", "distinction", "bibtex", "comparison", "doi", "pages",
             "method_zh", "results_zh", "summary_zh"}
 
 
@@ -30,7 +31,7 @@ def valid_url(value):
 
 
 CREDITS = {"affiliations", "author_affiliations", "corresponding", "equal_contribution"}
-OPTIONAL |= CREDITS | {"arxiv", "pdf", "website"}
+OPTIONAL |= CREDITS | RESOURCE_LINKS | {"arxiv", "pdf", "website"}
 
 
 def validate_credits(p):
@@ -89,7 +90,9 @@ def validate(p, slug, markdown=False):
     validate_credits(p)
     if set(p["topics"]) - TOPICS.keys():
         raise ValueError(f"{slug} has an unknown topic")
-    for field in p.keys() & {"paper", "code", "demo", "data", "page", "arxiv", "pdf", "website"}:
+    if len(p.keys() & RESOURCE_LINKS) > 1:
+        raise ValueError(f"{slug}: choose one code or reading list link")
+    for field in p.keys() & (RESOURCE_LINKS | {"paper", "demo", "data", "page", "arxiv", "pdf", "website"}):
         if not valid_url(p[field]):
             raise ValueError(f"{slug} needs an HTTPS address for {field}")
 
@@ -182,6 +185,12 @@ def publication_button(p):
 
 
 def code_button(p):
+    if "restricted_code" in p:
+        return ("restricted_code", "Private code", "代码（需授权）", "lock")
+    if "related_code" in p:
+        return ("related_code", "Related code", "相关代码", "github")
+    if "reading_list" in p:
+        return ("reading_list", "Reading list", "论文列表", "github")
     url = urlsplit(p.get("code", ""))
     if url.path.lower().endswith(".zip"):
         return ("code", "Code (ZIP)", "代码包", "link")
@@ -192,10 +201,11 @@ def make_card(p, home, zh, pinned=False, display=None):
     display = display or {}
     name = display.get("name", p["name"])
     caption = display.get("title", p["title"].removeprefix(name + ": "))
-    description = escape(caption) if pinned and not zh else local(p, "summary", zh)
-    if pinned and zh and "title_zh" in display:
-        description = escape(display["title_zh"])
-    tag = f'<span class="focus-tag">{local(display, "tag", zh)}</span>' if "tag" in display else ""
+    alias = name if name.casefold() not in p["title"].casefold() else ""
+    tag = f'<span class="project-alias">{escape(alias)}</span>' if alias else ""
+    if "tag" in display:
+        tag += f'<span class="focus-tag">{local(display, "tag", zh)}</span>'
+    description = local(p, "summary", zh)
     marker = ""
     if pinned:
         label = "置顶" if zh else "Pinned"
@@ -209,9 +219,13 @@ def make_card(p, home, zh, pinned=False, display=None):
                          p["summary"], p.get("summary_zh", "")])
     _, en, cn, glyph = publication_button(p)
     links = link(p["paper"], cn if zh else en, glyph)
-    if "code" in p:
-        _, en, cn, glyph = code_button(p)
-        links += link(p["code"], cn if zh else en, glyph)
+    key, en, cn, glyph = code_button(p)
+    if key == "restricted_code" and "page" not in p:
+        links += link(target + "#resources", "代码访问" if zh else "Code access", glyph)
+    elif key in p:
+        links += link(p[key], cn if zh else en, glyph)
+    elif urlsplit(p.get("website", "")).hostname == "github.com":
+        links += link(p["website"], "项目仓库" if zh else "Repository", "github")
     return f"""
     <article class="card" data-topics="{' '.join(p['topics'])}" data-year="{p['year']}" data-search="{escape(search)}">
       <a class="visual" href="{escape(target)}" tabindex="-1" aria-hidden="true">
@@ -219,8 +233,8 @@ def make_card(p, home, zh, pinned=False, display=None):
       </a>
       <div class="info">
         <div class="metadata">{marker}{venue(p)}{tag}</div>
-        <h3><a href="{escape(target)}">{escape(name)} {icon('out' if 'page' in p else 'arrow')}</a></h3>
-        <p>{description}</p>
+        <h3 lang="en"><a href="{escape(target)}">{escape(p['title'])}</a></h3>
+        <p><strong lang="en">TL;DR</strong> {description}</p>
         <div class="actions">{links}</div>
       </div>
     </article>"""

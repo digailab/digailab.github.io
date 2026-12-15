@@ -14,8 +14,8 @@ pdf = "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhao26bk/zh
 arxiv = "https://arxiv.org/abs/2605.00529"
 data = "https://huggingface.co/Newiz430/Psi-RAG"
 code = "https://github.com/Newiz430/Psi-RAG"
-summary = "Ψ-RAG searches a tree of summaries to connect evidence scattered across documents."
-summary_zh = "Ψ-RAG 通过检索分层摘要树，把散落在多篇文档中的证据联系起来。"
+summary = "An agent follows a tree of summaries to piece together evidence from multiple documents."
+summary_zh = "智能体沿着摘要树检索多篇文档中的线索，串联证据来回答需要多步推理的问题。"
 
 bibtex = '''
 @inproceedings{pmlr-v306-zhao26bk,

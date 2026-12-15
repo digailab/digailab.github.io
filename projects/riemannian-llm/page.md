@@ -44,4 +44,6 @@ We also repeated the 2.8B comparison with three training seeds. [Table 8](https:
 
 ## Resources {#resources}
 
+The [official rLLM repository](https://github.com/digailab/riemannianllm) is private. Sign in with an authorized GitHub account to view the code. The paper links below are public.
+
 [Section 3.4](https://aclanthology.org/2026.findings-emnlp.2087.pdf#page=4) gives the metric and scoring equations. [Appendices A and B](https://aclanthology.org/2026.findings-emnlp.2087.pdf#page=12) specify training settings and chance baselines. To compare the adaptive metric with a single fixed set of weights, see the global diagonal head in [Table 3](https://aclanthology.org/2026.findings-emnlp.2087.pdf#page=8).

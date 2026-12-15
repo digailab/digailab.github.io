@@ -71,7 +71,7 @@ nav a { padding-block: 12px; }
 /* Research areas */
 .block { padding-block: 54px 62px; }
 .total { font-weight: 530; font-size: .54em; color: var(--soft); vertical-align: .2em; letter-spacing: -.02em; margin-inline-start: .2em; }
-.section-title,.view-all,.area span,.card,.card h3 a { display: flex; align-items: center; }
+.section-title,.view-all,.area span,.card { display: flex; align-items: center; }
 .section-title { justify-content: space-between; gap: 16px; }
 .block h2 { font-size: clamp(31px,2.6vw,40px); font-weight: 625; }
 .view-all,.area span { color: #1f57b7; font-weight: 550; font-size: 14px; gap: 8px; }
@@ -117,18 +117,18 @@ input::placeholder { color: var(--soft); }
 .visual { display: block; width: 19%; min-width: 184px; flex: none; background: white; padding: 5px; border: 1px solid var(--line); border-radius: 8px; }
 .visual img { display: block; width: 100%; height: auto; aspect-ratio: 1.86; object-fit: contain; }
 .card:hover .visual { border-color: #a9bfdc; }
-.info { display: grid; flex: 1; grid-template-columns: 1fr auto; column-gap: 26px; row-gap: 5px; }
+.info { display: grid; flex: 1; grid-template-columns: minmax(0,1fr) auto; column-gap: 26px; row-gap: 7px; }
 .metadata,.publication { gap: 9px; font-weight: 610; color: var(--blue); font-size: 13px; min-height: 22px; }
 .metadata { flex-wrap: wrap; }
 .pinned { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 5px; color: #224e99; background: #eaf2ff; font-size: 12px; font-weight: 580; }
 .pinned .icon { stroke-width: 2; }
 .award { background: #fff2cd; color: #83530a; border-radius: 5px; padding: 2px 7px; font-size: .9em; }
-.card h3 { font-size: 22px; font-weight: 635; letter-spacing: -.035em; }
-.card h3 a { gap: 8px; overflow-wrap: anywhere; width: fit-content; }
-.card h3 .icon { width: 17px; height: 17px; color: #526a89; transition: transform .2s; }
-.card:hover h3 .icon { transform: translateX(3px); color: var(--blue); }
+.card h3 { font-size: clamp(19px,1.5vw,21px); line-height: 1.32; font-weight: 635; letter-spacing: -.026em; }
+.card h3 a { hyphens: none; overflow-wrap: anywhere; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.card h3 a:hover,.card h3 a:focus-visible { text-decoration-line: underline; }
+.info p strong { color: #345477; font-size: .86em; font-weight: 650; margin-right: .35em; white-space: nowrap; }
 .info p,.detail p,#about p { color: var(--text); }
-.info p { font-size: 15px; line-height: 1.6; }
+.info p { text-wrap: pretty; font-size: 15px; line-height: 1.6; }
 .actions { gap: 22px; font-size: 14px; font-weight: 550; flex-wrap: wrap; }
 .actions a,.foot a,.resource>a,.back,#copy { gap: 7px; }
 .info .actions { grid-column: 2; grid-row: 1/4; }
@@ -271,8 +271,8 @@ pre { font: 14px/1.7 ui-monospace,monospace; background: var(--mist); padding: 2
   .card { display: grid; grid-template-columns: minmax(0,1fr) min(30%,118px); gap: 5px 12px; align-items: start; }
   .info { display: contents; }
   .info p,.info .actions { grid-column: 1/-1; }
-  .card h3 { font-size: 19px; }
-  .visual { grid-area: 1/2/3/3; width: 100%; min-width: 0; padding: 2px; border-radius: 5px; }
+  .card h3 { font-size: 18px; text-wrap: pretty; }
+  .visual { align-self: center; grid-area: 1/2/3/3; width: 100%; min-width: 0; padding: 2px; border-radius: 5px; }
   .card .metadata,.card h3 { grid-column: 1; }
   .card .metadata { gap: 6px; }
   .pinned { padding: 3px; }
@@ -287,7 +287,7 @@ pre { font: 14px/1.7 ui-monospace,monospace; background: var(--mist); padding: 2
 /* Research index */
 .group-title { margin: 32px 0 0; font-size: clamp(18px,1.6vw,24px); font-weight: 620; line-height: 1.35; letter-spacing: -.025em; color: #123363; text-wrap: pretty; }
 .group-title::before { content: ""; display: inline-block; vertical-align: .09em; height: .7em; width: 3px; background: #eeb842; margin-right: 11px; }
-.focus-tag { font-size: 12px; color: #526784; font-weight: 500; }
+.project-alias,.focus-tag { font-size: 12px; color: #526784; font-weight: 500; }
 .tools { justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
 .pager { display: flex; align-items: center; justify-content: center; gap: 6px; }
 .pager a { display: grid; place-items: center; min-width: 36px; height: 36px; border-radius: 8px; font-size: 14px; font-weight: 550; color: #35516e; }

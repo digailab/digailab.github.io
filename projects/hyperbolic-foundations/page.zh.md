@@ -44,4 +44,6 @@ MERU 为图文匹配加入了方向约束。可以想象一个以“一只狗”
 
 ## 阅读指南 {#resources}
 
+综述第 4.4 节介绍了 [HyperCore](https://github.com/Graph-and-Geometric-Learning/HyperCore)。这个配套链接提供双曲模型的 PyTorch 实现示例。
+
 入门可以从 [KDD 2025 教程](https://hyperboliclearning.github.io/events/kdd2025tutorial.html) 和[配套讲义](https://hyperboliclearning.github.io/events/materials/kdd25.pdf) 开始。要了解示例背后的网络层和注意力机制，可以先读[第 3 节](https://arxiv.org/pdf/2507.17787#page=2)。再根据表 1 的引用找到相应的原始论文，并查阅[第 4.4 节](https://arxiv.org/pdf/2507.17787#page=8) 介绍的 Geoopt、Geomstats 和 HyperCore 等实现工具。

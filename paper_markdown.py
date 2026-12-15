@@ -4,6 +4,7 @@ from collections import deque
 from html import escape
 from pathlib import Path
 import re
+import struct
 from urllib.parse import urlsplit
 
 
@@ -49,6 +50,18 @@ def _file(folder, ref, kind):
             or path.parent.is_symlink() or path.is_symlink() or not path.is_file()):
         raise ValueError(f"Invalid or missing project {kind}: {ref}")
     return path
+
+
+def _figure_size(path):
+    """Reserve space for lazy PNG figures so deep links land on the intended section."""
+    if path.suffix != ".png":
+        return ""
+    with path.open("rb") as image:
+        header = image.read(24)
+    if len(header) != 24 or not header.startswith(b"\x89PNG\r\n\x1a\n") or header[12:16] != b"IHDR":
+        return ""
+    width, height = struct.unpack(">II", header[16:])
+    return f' width="{width}" height="{height}"'
 
 
 def _table(lines):
@@ -123,10 +136,10 @@ def render(text: str, folder: Path, slug: str) -> tuple[str, list[tuple[str, str
             if not image or not image[1].strip():
                 raise ValueError(f"Expected a local image with alt text: {line}")
             alt, src, caption = image.groups()
-            _file(folder, src, "image")
+            size = _figure_size(_file(folder, src, "image"))
             note = f"<figcaption>{_inline(caption)}</figcaption>" if caption else ""
             html.append(f'<figure><img loading="lazy" alt="{escape(alt)}" '
-                        f'src="/projects/{slug}/{src}">{note}</figure>')
+                        f'src="/projects/{slug}/{src}"{size}>{note}</figure>')
         elif kind == "embed":
             label, ref = _TABLE.fullmatch(line).groups()
             if not label.strip():

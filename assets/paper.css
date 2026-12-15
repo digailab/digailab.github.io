@@ -67,7 +67,7 @@ html { scroll-padding-top: 71px; }
 .manuscript .chart-row:last-child i { background: linear-gradient(90deg,#3766db,#267bec); }
 .manuscript .chart-row:last-child b { color: var(--accent); font-weight: 700; }
 .manuscript figure:not(.chart) { margin: 28px 0; }
-.manuscript figure img { display: block; width: 100%; max-height: 680px; object-fit: contain; }
+.manuscript figure img { display: block; width: 100%; height: auto; max-height: 680px; object-fit: contain; }
 .manuscript .diagram:has(img[src$=".png"]) { border: 1px solid var(--line); padding: clamp(9px,1.5vw,23px); border-radius: 12px; }
 .manuscript .diagram:hover { outline: 1px solid #9db6df; border-radius: 12px; }
 .manuscript p code, .manuscript li code { color: #164086; background: var(--light); border-radius: 4px; padding: 2px 5px; overflow-wrap: anywhere; font-size: .9em; }

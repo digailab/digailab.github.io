@@ -44,4 +44,6 @@ Base CORE 汇总了 22 项上下文学习任务的结果。监督微调和强化
 
 ## 资源 {#resources}
 
+[rLLM 官方代码仓库](https://github.com/digailab/riemannianllm)目前为私有仓库。请使用已获授权的 GitHub 账号登录查看。下方论文链接可公开访问。
+
 [第 3.4 节](https://aclanthology.org/2026.findings-emnlp.2087.pdf#page=4)给出了度量和打分公式。[附录 A 和 B](https://aclanthology.org/2026.findings-emnlp.2087.pdf#page=12)列出了训练设置和随机猜测的基准得分。若要比较自适应度量和固定权重的效果，可以查看[表 3](https://aclanthology.org/2026.findings-emnlp.2087.pdf#page=8)中的全局对角度量输出头。

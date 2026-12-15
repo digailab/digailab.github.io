@@ -44,4 +44,6 @@ MERU adds a directional constraint to image-text matching. Imagine a cone that s
 
 ## Reading guide {#resources}
 
+[HyperCore](https://github.com/Graph-and-Geometric-Learning/HyperCore), one of the frameworks covered in Section 4.4, provides PyTorch examples of hyperbolic models.
+
 Start with the [KDD 2025 tutorial](https://hyperboliclearning.github.io/events/kdd2025tutorial.html) and its [lecture slides](https://hyperboliclearning.github.io/events/materials/kdd25.pdf). For the operations behind the examples, [Section 3](https://arxiv.org/pdf/2507.17787#page=2) develops the layers and attention mechanisms. Use Table 1 to find the original studies, then turn to [Section 4.4](https://arxiv.org/pdf/2507.17787#page=8) for implementation tools including Geoopt, Geomstats and HyperCore.

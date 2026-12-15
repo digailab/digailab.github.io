@@ -16,8 +16,8 @@ pdf = "https://aclanthology.org/2026.acl-long.625.pdf"
 arxiv = "https://arxiv.org/abs/2604.16839"
 data = "https://snap-research.github.io/locomo/"
 code = "https://github.com/ReinerBRO/HeLa-Mem"
-summary = "HeLa-Mem links related memories so agents can recall details from past conversations."
-summary_zh = "HeLa-Mem 将相关记忆联系起来，让智能体能回忆起过往对话中的细节。"
+summary = "HeLa-Mem strengthens links between memories each time an agent recalls them together."
+summary_zh = "每当智能体同时调用几条记忆，HeLa-Mem 就会加强它们之间的联系，方便下次检索。"
 
 [comparison]
 metric = "Temporal F1 on LoCoMo · GPT-4o-mini"

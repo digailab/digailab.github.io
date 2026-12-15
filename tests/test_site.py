@@ -36,6 +36,16 @@ class ContentTests(unittest.TestCase):
         self.assertNotIn("i-github", html)
         self.assertEqual(build.publication_button({**example, "pdf": "https://example.org/paper.pdf"})[0], "pdf")
 
+    def test_distinguish_project_resources(self):
+        for field in ("restricted_code", "related_code", "reading_list"):
+            with self.subTest(field=field):
+                sample = dict(self.project, code="https://example.org/code")
+                with self.assertRaises(ValueError):
+                    build.validate({**sample, field: "https://example.org/other"}, "test")
+                sample.pop("code")
+                with self.assertRaises(ValueError):
+                    build.validate({**sample, field: "http://example.org/other"}, "test")
+
     def test_reject_invalid_metadata(self):
         for key, value in [
             ("paper", "javascript:alert(1)"), ("page", "http://example.org"),
@@ -115,6 +125,22 @@ class PublishedSiteTests(unittest.TestCase):
                     else:
                         self.assertEqual(self.docs[file].languages[lang], other + route)
                         self.assertIn(p["paper"], self.docs[file].links)
+
+    def test_project_titles_and_summaries(self):
+        for home in ("/", "/zh/"):
+            html = (build.OUT / home.lstrip("/") / "index.html").read_text()
+            for p in self.projects:
+                with self.subTest(project=p["slug"], home=home):
+                    href = p.get("page", f"{home}projects/{p['slug']}/")
+                    title = escape(p["title"])
+                    summary = build.local(p, "summary", home == "/zh/")
+                    self.assertIn(f'<h3 lang="en"><a href="{escape(href)}">{title}</a></h3>', html)
+                    self.assertIn(f'<p><strong lang="en">TL;DR</strong> {summary}</p>', html)
+                    if "restricted_code" in p:
+                        self.assertIn(f'href="{href}#resources"', html)
+                        self.assertNotIn(p["restricted_code"], html)
+                    for key in p.keys() & {"code", "related_code", "reading_list"}:
+                        self.assertIn(f'href="{escape(p[key])}"', html)
 
     def test_local_links_and_fragments(self):
         # A separate project site may share the organization's github.io host.

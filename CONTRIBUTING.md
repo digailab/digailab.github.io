@@ -40,6 +40,8 @@ cp -R templates/paper projects/my-project
 
 `project.toml` 的必填字段为 `name`、`title`、`authors`、`year`、`venue`、`booktitle`、`topics`、`paper`、`summary`。按正式论文顺序填写作者，年份用整数。`venue` 填简称，`booktitle` 填用于引用的全称。`topics` 从 `agents`（智能体世界模型）、`llm`（大语言模型）、`retrieval`（检索与推荐）、`geometry`（几何学习） 中至少选一个。
 
+- 首页直接显示完整论文题目 `title`，并将 `summary` 和 `summary_zh` 作为英文和中文 TL;DR。用一句话说清方法和它解决的问题，不需要手写 TL;DR 前缀。
+- `code` 用于公开实现。若只有相关实现、综述阅读列表或需授权的代码库，分别用 `related_code`、`reading_list` 或 `restricted_code` 代替。这四项最多填一个。使用 `restricted_code` 时，在中英文正文的 `{#resources}` 小节说明访问方式。
 - 可补充中文简介 `summary_zh`、报告类型 `distinction`、`doi` 和公开的 HTTPS 链接 `pdf`、`arxiv`、`code`、`data`、`demo`。
 - `affiliations` 和 `author_affiliations` 成对填写。每位作者对应一个单位编号列表。例如 `[[1], [1, 2]]` 表示第一位作者来自单位 1，第二位来自单位 1 和 2。`corresponding = [1]` 表示第一位作者是通讯作者。两套编号都从 1 开始。
 - 有共同一作时可用 `equal_contribution = [1, 2]` 标注。另有独立项目站时，用 `website` 添加原站按钮，例如 [PCB-Bench](projects/pcb-bench/project.toml)。

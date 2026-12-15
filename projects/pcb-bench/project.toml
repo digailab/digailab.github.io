@@ -13,8 +13,8 @@ paper = "https://proceedings.iclr.cc/paper_files/paper/2026/hash/051f3997af1dd65
 pdf = "https://proceedings.iclr.cc/paper_files/paper/2026/file/051f3997af1dd65da8e14397b6a72f8e-Paper-Conference.pdf"
 code = "https://github.com/digailab/PCB-Bench"
 website = "https://digailab.github.io/PCB-Bench/"
-summary = "PCB-Bench tests how well language models understand circuit board placement and routing."
-summary_zh = "PCB-Bench 评测语言模型对印制电路板元件布局和布线的理解能力。"
+summary = "We test whether models can explain design rules, trace connections and infer a board’s purpose."
+summary_zh = "PCB-Bench 测试模型能否解释设计规则、读懂局部走线，并从整张布局图判断电路板的用途。"
 bibtex = '''
 @inproceedings{li2026pcbbench,
   title     = {{PCB-Bench}: Benchmarking {LLMs} for Printed Circuit Board Placement and Routing},

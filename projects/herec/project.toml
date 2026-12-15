@@ -14,8 +14,8 @@ paper = "https://arxiv.org/abs/2411.13865"
 pdf = "https://arxiv.org/pdf/2411.13865v4"
 code = "https://github.com/Martin-qyma/HERec"
 distinction = "Oral"
-summary = "HERec lets people choose how far recommendations stray from their familiar interests."
-summary_zh = "HERec 让用户自己决定，推荐内容可以在多大程度上跳出已有的兴趣范围。"
+summary = "Users choose how many new items to try and how far to look beyond their usual interests."
+summary_zh = "用户可以决定推荐列表中有多少位置留给新内容，以及探索范围离已有兴趣有多远。"
 
 [comparison]
 metric = "Recall@20 on Amazon Books"

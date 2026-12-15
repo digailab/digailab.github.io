@@ -62,6 +62,9 @@ class PaperMarkdownTests(unittest.TestCase):
 
     def test_figures_use_project_relative_assets(self):
         assets = self.folder / "assets"
+        (assets / "layout.png").write_bytes(
+            b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x03\x20\x00\x00\x01\x90")
+        self.assertIn('width="800" height="400"', self.page("![Test](assets/layout.png)"))
         (assets / "method-1.svg").touch()
         html = self.page('![A & B](assets/method-1.svg "A < B")')
         self.assertIn('loading="lazy" alt="A &amp; B" src="/projects/example-1/assets/method-1.svg"', html)
