@@ -1,0 +1,25 @@
+name = "PerFit"
+title = "PerFit: Exploring Personalization Shifts in Representation Space of LLMs"
+authors = ["Jiahong Liu", "Wenhao Yu", "Quanyu Dai", "Zhongyang Li", "Jieming Zhu", "Menglin Yang", "Tat-Seng Chua", "Irwin King"]
+affiliations = ["CUHK", "Huawei", "Microsoft AI", "HKUST(GZ)", "NUS"]
+author_affiliations = [[1], [1], [2], [3], [2], [4], [5], [1]]
+year = 2026
+venue = "ICLR"
+booktitle = "The Fourteenth International Conference on Learning Representations"
+topics = ["retrieval", "llm"]
+paper = "https://proceedings.iclr.cc/paper_files/paper/2026/hash/7a1ac10ea9d98178a389c7fbb3575567-Abstract-Conference.html"
+pdf = "https://proceedings.iclr.cc/paper_files/paper/2026/file/7a1ac10ea9d98178a389c7fbb3575567-Paper-Conference.pdf"
+website = "https://personalizedllm.github.io/papers/perfit/"
+code = "https://github.com/JiahongLiu21/PerFit"
+data = "https://lamp-benchmark.github.io/"
+summary = "PerFit learns how to adjust a language model’s hidden states for a group of users, then refines the adjustment for each person."
+summary_zh = "PerFit 先从多位用户的历史记录中学习如何调整语言模型的隐藏状态，再根据每个人的偏好单独微调。"
+
+[comparison]
+metric = "Movie tagging accuracy on LaMP-2M · Llama 2 7B"
+metric_zh = "LaMP-2M 电影标签预测准确率 · Llama 2 7B"
+baseline = "OPPU"
+baseline_score = 60.0
+score = 63.0
+table = 2
+source = "https://proceedings.iclr.cc/paper_files/paper/2026/file/7a1ac10ea9d98178a389c7fbb3575567-Paper-Conference.pdf#page=7"

@@ -23,80 +23,122 @@ document.addEventListener("keydown", event => {
 
 const tools = $(".tools");
 if (tools) {
-  const buttons = Array.from(document.querySelectorAll("[data-topic]"));
-  const cards = Array.from(document.querySelectorAll(".card"));
+  const section = $("#projects");
+  const buttons = Array.from(tools.querySelectorAll("[data-topic]"));
+  const cards = Array.from(section.querySelectorAll(".card"));
+  const groups = section.querySelectorAll(".group-title");
+  const pagers = section.querySelectorAll(".pager");
   const year = $(".year select");
   const search = $('input[type="search"]');
   const chinese = document.documentElement.lang === "zh-Hans";
   const normalize = text => text.normalize("NFKC").toLowerCase().replace(/[\s–—-]/g, "");
   const index = cards.map(card => normalize(card.dataset.search));
+  const pageSize = 9;
+  const featured = section.querySelectorAll(".pinned").length;
   let topic = "";
 
-  function readTopic() {
-    const selected = new URLSearchParams(location.search).get("topic");
-    topic = buttons.some(b => b.dataset.topic === selected) ? selected : "";
-    filter();
-  }
-
-  function selectTopic(next, jump) {
-    topic = next;
+  function pageURL(page) {
     const url = new URL(location.href);
-    if (topic) url.searchParams.set("topic", topic);
-    else url.searchParams.delete("topic");
-    if (jump) {
-      year.value = search.value = "";
-      url.hash = "projects";
-      history.pushState(null, "", url);
-    } else {
-      history.replaceState(null, "", url);
+    const state = {topic, year: year.value, q: search.value.trim(), page: page > 1 ? page : ""};
+    for (const [key, value] of Object.entries(state)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
     }
-    filter();
-    if (jump) {
-      $("#projects").focus({preventScroll: true});
-      $("#projects").scrollIntoView();
+    return url;
+  }
+
+  function pagination(current, total) {
+    for (const pager of pagers) {
+      pager.replaceChildren();
+      pager.hidden = total <= 1;
+      if (pager.hidden) continue;
+      const add = (page, text, label) => {
+        const a = document.createElement("a");
+        const url = pageURL(page);
+        url.hash = "projects";
+        a.href = url.href;
+        a.textContent = text;
+        a.setAttribute("aria-label", label);
+        if (page === current) a.setAttribute("aria-current", "page");
+        pager.append(a);
+      };
+      if (current > 1) add(current - 1, "←", chinese ? "上一页" : "Previous page");
+      for (let i = 1; i <= total; i++) {
+        add(i, i, chinese ? "第 " + i + " 页" : "Page " + i);
+      }
+      if (current < total) add(current + 1, "→", chinese ? "下一页" : "Next page");
     }
   }
 
-  function filter() {
+  function render(requested = 1) {
     const query = normalize(search.value);
-    let count = 0;
+    const filtered = topic || year.value || query;
+    const matches = cards.filter((card, i) =>
+      (!topic || card.dataset.topics.split(" ").includes(topic)) &&
+      (!year.value || year.value === card.dataset.year) && index[i].includes(query));
+    const count = matches.length;
+    const first = !filtered && featured ? featured : pageSize;
+    const pages = 1 + Math.ceil(Math.max(0, count - first) / pageSize);
+    const page = Number.isInteger(requested) ? Math.max(1, Math.min(requested, pages)) : 1;
+    const start = page === 1 ? 0 : first + (page - 2) * pageSize;
+    const visible = new Set(matches.slice(start, start + (page === 1 ? first : pageSize)));
+    for (const card of cards) card.hidden = !visible.has(card);
+    for (const label of groups) label.hidden = Boolean(filtered || page !== 1);
     for (const button of buttons) {
       button.setAttribute("aria-pressed", String(topic === button.dataset.topic));
     }
-    cards.forEach((card, i) => {
-      const fields = card.dataset;
-      card.hidden = Boolean((topic && !fields.topics.split(" ").includes(topic)) ||
-        (year.value && year.value !== fields.year) || !index[i].includes(query));
-      if (!card.hidden) count++;
-    });
     $("#empty").hidden = count !== 0;
     $("#projects .total").textContent = count;
-    $("#count").textContent = chinese ? count + " 个项目" : count + (count === 1 ? " project" : " projects");
+    $("#count").textContent = chinese
+      ? count + " 个项目，第 " + page + " 页，共 " + pages + " 页"
+      : count + " projects, page " + page + " of " + pages;
+    pagination(page, pages);
+  }
+
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    const selected = params.get("topic");
+    topic = buttons.some(b => b.dataset.topic === selected) ? selected : "";
+    year.value = params.get("year") || "";
+    if (year.selectedIndex < 0) year.value = "";
+    search.value = params.get("q") || "";
+    render(Number(params.get("page")));
+  }
+
+  function filter() {
+    render();
+    history.replaceState(null, "", pageURL(1));
+  }
+
+  function reset() {
+    topic = year.value = search.value = "";
+    filter();
+    search.focus();
   }
 
   for (const button of buttons) {
     button.addEventListener("click", () => {
-      selectTopic(button.dataset.topic, false);
+      topic = button.dataset.topic;
+      filter();
     });
   }
-  for (const link of document.querySelectorAll("[data-area], [data-show-all]")) {
-    link.addEventListener("click", event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault();
-      selectTopic(link.dataset.area || "", true);
-    });
-  }
+  document.addEventListener("click", event => {
+    const link = event.target.closest("[data-area], [data-show-all], .pager a");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    if (link.hasAttribute("aria-current")) return;
+    history.pushState(null, "", link.href);
+    restore();
+    section.focus({preventScroll: true});
+    section.scrollIntoView();
+  });
   year.addEventListener("change", filter);
   search.addEventListener("input", filter);
-  $("#empty button").addEventListener("click", () => {
-    year.value = search.value = "";
-    selectTopic("", false);
-    search.focus();
-  });
-  window.addEventListener("popstate", readTopic);
-  window.addEventListener("pageshow", readTopic);
+  $("#empty button").addEventListener("click", reset);
+  window.addEventListener("popstate", restore);
+  window.addEventListener("pageshow", restore);
   tools.hidden = $(".controls").hidden = false;
-  readTopic();
+  restore();
 }
 
 const copy = $("#copy");
@@ -121,8 +163,13 @@ if (copy) {
 
 $(".language").addEventListener("click", event => {
   const destination = new URL(event.currentTarget.href);
-  const topic = new URLSearchParams(location.search).get("topic");
-  if (tools && topic) destination.searchParams.set("topic", topic);
+  if (tools) {
+    const params = new URLSearchParams(location.search);
+    for (const key of ["topic", "year", "q", "page"]) {
+      if (params.has(key)) destination.searchParams.set(key, params.get(key));
+      else destination.searchParams.delete(key);
+    }
+  }
   destination.hash = location.hash;
   event.currentTarget.href = destination;
 });

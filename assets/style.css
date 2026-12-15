@@ -282,3 +282,23 @@ pre { font: 14px/1.7 ui-monospace,monospace; background: var(--mist); padding: 2
   html { scroll-behavior: auto; }
   *,*::before,*::after { transition: none !important; }
 }
+
+/* Research index */
+.group-title { margin: 32px 0 0; font-size: clamp(18px,1.6vw,24px); font-weight: 620; line-height: 1.35; letter-spacing: -.025em; color: #123363; text-wrap: pretty; }
+.group-title::before { content: ""; display: inline-block; vertical-align: .09em; height: .7em; width: 3px; background: #eeb842; margin-right: 11px; }
+.focus-tag { font-size: 12px; color: #526784; font-weight: 500; }
+.tools { justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.pager { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.pager a { display: grid; place-items: center; min-width: 36px; height: 36px; border-radius: 8px; font-size: 14px; font-weight: 550; color: #35516e; }
+.pager a[aria-current] { background: #103563; color: white; }
+.pager a:not([aria-current]):hover { background: #edf3fe; color: var(--blue); }
+.tools .pager { margin: 0 0 9px auto; }
+.tools .pager a { min-width: 32px; height: 32px; }
+.cards+.pager { margin: 28px auto 0; }
+@media(max-width:790px) {
+  .tools { gap: 4px; }
+  .topics { padding-bottom: 6px; }
+  .tools .pager { margin: 2px 0 10px; }
+  .group-title { margin-top: 24px; }
+  .focus-tag { display: none; }
+}

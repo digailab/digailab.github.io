@@ -21,6 +21,8 @@ class Home(HTMLParser):
         self.coverage = set()
         self.projects = []
         self.pinned = []
+        self.headings = []
+        self.in_heading = False
         self.in_nav = self.in_research = False
         self.feed((build.OUT / home.strip("/") / "index.html").read_text(encoding="utf-8"))
         self.close()
@@ -39,6 +41,8 @@ class Home(HTMLParser):
             self.areas.append((a["data-area"], a["href"]))
         if tag == "button" and "data-topic" in a:
             self.filters.append(a["data-topic"])
+        if tag == "h3" and a.get("class") == "group-title":
+            self.in_heading = True
         if tag == "a" and a.get("class") == "visual":
             self.projects.append(a["href"])
         if tag == "span" and a.get("class") == "pinned":
@@ -47,12 +51,16 @@ class Home(HTMLParser):
             self.coverage.update(a["data-topics"].split())
 
     def handle_endtag(self, tag):
+        if tag == "h3":
+            self.in_heading = False
         if tag == "nav":
             self.in_nav = False
         if tag == "section":
             self.in_research = False
 
     def handle_data(self, text):
+        if self.in_heading:
+            self.headings.append(text)
         if self.in_research:
             self.text.append(text)
 
@@ -61,13 +69,17 @@ class ResearchTests(unittest.TestCase):
     def test_homepage_pins_and_unpinned_order(self):
         projects = build.load_projects()
         by_slug = {p["slug"]: p for p in projects}
-        pins = tomllib.loads((build.ROOT / "pinned.toml").read_text())["projects"]
+        config = tomllib.loads((build.ROOT / "pinned.toml").read_text())
+        groups = config["groups"]
+        pins = [slug for group in groups for slug in group["projects"]]
         order = pins + [p["slug"] for p in projects if p["slug"] not in pins]
         for home in ("/", "/zh/"):
             with self.subTest(home=home):
                 page = Home(home)
                 urls = [by_slug[s].get("page", f"{home}projects/{s}/") for s in order]
                 self.assertEqual(page.projects, urls)
+                for group in groups:
+                    self.assertIn(group["title_zh" if home == "/zh/" else "title"], page.headings)
                 self.assertEqual(page.pinned, urls[:len(pins)])
                 self.assertEqual(len(page.projects), len(projects))
 
@@ -79,7 +91,10 @@ class ResearchTests(unittest.TestCase):
                 config.write_text(f"projects = {item}")
                 with self.assertRaisesRegex(ValueError, "pinned.toml"):
                     build.project_cards([sample], "/", False)
-            config.write_text("projects = []")
+            config.write_text(f'[[groups]]\nprojects = ["{sample["slug"]}"]\n' * 2)
+            with self.assertRaisesRegex(ValueError, "duplicate"):
+                build.project_cards([sample], "/", False)
+            config.write_text("groups = []")
             self.assertEqual(build.project_cards([sample], "/", False),
                              build.make_card(sample, "/", False))
 

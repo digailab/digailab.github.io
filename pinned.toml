@@ -1,9 +1,43 @@
-# 项目目录名按中英文首页置顶顺序排列。设为 [] 可取消全部置顶。
-projects = [
-    "flatland",
-    "hela-mem",
-    "herec",
-    "pcb-bench",
-    "psi-rag",
-    "hyplora",
-]
+# 首页按这里的分组和项目顺序展示，其余论文从第二页开始。
+[[groups]]
+title = "LLMs and Agents"
+title_zh = "大语言模型与智能体"
+projects = ["psi-rag", "hela-mem", "helm"]
+
+[[groups]]
+title = "Information Retrieval, Recommender Systems, and Personalization"
+title_zh = "信息检索、推荐系统与个性化"
+projects = ["expand-more", "herec", "perfit"]
+
+[[groups]]
+title = "Hyperbolic and Riemannian Geometric Representation Learning"
+title_zh = "双曲与黎曼几何表示学习"
+projects = ["flatland", "hyplora", "hypformer"]
+
+# 这些展示名称仅用于首页，项目网址和正式引文保持不变。
+[cards.psi-rag]
+name = "Tree-RAG"
+title_zh = "通过分层摘要树跨文档检索证据，为大语言模型提供生成答案所需的信息。"
+title = "Hierarchical Abstract Tree for Cross-Document Retrieval-Augmented Generation"
+tag = "RAG for LLMs"
+tag_zh = "检索增强生成"
+
+[cards.hela-mem]
+tag = "LLM Memory"
+tag_zh = "大模型记忆"
+
+[cards.helm]
+tag = "LLM Pretraining"
+tag_zh = "大模型预训练"
+
+[cards.expand-more]
+name = "Expand More, Shrink Less"
+title = "Shaping Effective-Rank Dynamics for Dense Scaling in Recommendation"
+
+[cards.herec]
+name = "HARec"
+title_zh = "在双曲空间对齐图结构与语言模型提取的语义，让用户调节推荐内容的探索范围。"
+title = "Hyperbolic Graph-LLM Alignment for Exploration and Exploitation in Recommender Systems"
+
+[cards.hypformer]
+title = "Exploring Efficient Transformer in Hyperbolic Space"

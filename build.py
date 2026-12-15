@@ -188,15 +188,25 @@ def code_button(p):
     return ("code", "Code", "代码", "github" if url.hostname == "github.com" else "link")
 
 
-def make_card(p, home, zh, pinned=False):
+def make_card(p, home, zh, pinned=False, display=None):
+    display = display or {}
+    name = display.get("name", p["name"])
+    caption = display.get("title", p["title"].removeprefix(name + ": "))
+    description = escape(caption) if pinned and not zh else local(p, "summary", zh)
+    if pinned and zh and "title_zh" in display:
+        description = escape(display["title_zh"])
+    tag = f'<span class="focus-tag">{local(display, "tag", zh)}</span>' if "tag" in display else ""
     marker = ""
     if pinned:
         label = "置顶" if zh else "Pinned"
         marker = f'<span class="pinned">{icon("pin")}<span>{label}</span></span>'
 
     target = p.get("page", f"{home}projects/{p['slug']}/")
-    search = " ".join([p["name"], p["slug"], p["title"], *p["authors"], p["venue"],
-                       str(p["year"]), p.get("distinction", ""), p["summary"], p.get("summary_zh", "")])
+    # Separate fields so a match cannot span the end of a slug and the start of a title.
+    search = " | ".join([name, caption, display.get("title_zh", ""), display.get("tag", ""),
+                         display.get("tag_zh", ""), p["name"], p["slug"], p["title"],
+                         *p["authors"], f"{p['venue']} {p['year']}", p.get("distinction", ""),
+                         p["summary"], p.get("summary_zh", "")])
     _, en, cn, glyph = publication_button(p)
     links = link(p["paper"], cn if zh else en, glyph)
     if "code" in p:
@@ -208,9 +218,9 @@ def make_card(p, home, zh, pinned=False):
         <img src="{p['cover']}" alt="" width="1200" height="580" loading="lazy">
       </a>
       <div class="info">
-        <div class="metadata">{marker}{venue(p)}</div>
-        <h3><a href="{escape(target)}">{escape(p['name'])} {icon('out' if 'page' in p else 'arrow')}</a></h3>
-        <p>{local(p, "summary", zh)}</p>
+        <div class="metadata">{marker}{venue(p)}{tag}</div>
+        <h3><a href="{escape(target)}">{escape(name)} {icon('out' if 'page' in p else 'arrow')}</a></h3>
+        <p>{description}</p>
         <div class="actions">{links}</div>
       </div>
     </article>"""
@@ -218,15 +228,21 @@ def make_card(p, home, zh, pinned=False):
 
 def project_cards(projects, home, zh):
     config = ROOT / "pinned.toml"
-    pins = tomllib.loads(config.read_text(encoding="utf-8"))["projects"] if config.exists() else []
-    if not isinstance(pins, list) or not all(isinstance(s, str) for s in pins):
-        raise ValueError("pinned.toml expects a list of project directory names")
+    data = tomllib.loads(config.read_text(encoding="utf-8")) if config.exists() else {}
+    groups = data.get("groups", [data])
+    labels = data.get("cards", {})
     remaining = {p["slug"]: p for p in projects}
     cards = []
-    for slug in pins:
-        if slug not in remaining:
-            raise ValueError(f"Unknown or duplicate project in pinned.toml: {slug}")
-        cards.append(make_card(remaining.pop(slug), home, zh, pinned=True))
+    for group in groups:
+        pins = group.get("projects", [])
+        if not isinstance(pins, list) or not all(isinstance(s, str) for s in pins):
+            raise ValueError("pinned.toml expects a list of project directory names")
+        if pins and "title" in group:
+            cards.append(f'<h3 class="group-title">{local(group, "title", zh)}</h3>')
+        for slug in pins:
+            if slug not in remaining:
+                raise ValueError(f"Unknown or duplicate project in pinned.toml: {slug}")
+            cards.append(make_card(remaining.pop(slug), home, zh, pinned=True, display=labels.get(slug)))
     cards.extend(make_card(p, home, zh) for p in remaining.values())
     return "".join(cards)
 
@@ -275,6 +291,7 @@ def home_html(projects, resources, home, zh):
                  if zh else "We study how AI systems learn from experience, reason through problems, and find relevant evidence."),
         areas="".join(areas), areas_title="研究方向" if zh else "Research Areas",
         arrow=icon("arrow"), view_all="所有项目" if zh else "All projects",
+        pager="项目分页" if zh else "Project pages",
         total=len(projects), research="研究项目" if zh else "Research Projects", buttons=buttons,
         topic_label="研究方向" if zh else "Research area", year_label="发表年份" if zh else "Publication year",
         years="全部年份" if zh else "All years", down=icon("down"), search_icon=icon("search"),

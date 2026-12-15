@@ -1,0 +1,27 @@
+name = "Hypformer"
+title = "Hypformer: Exploring Efficient Transformer Fully in Hyperbolic Space"
+authors = ["Menglin Yang", "Harshit Verma", "Delvin Ce Zhang", "Jiahong Liu", "Irwin King", "Rex Ying"]
+affiliations = ["Yale University", "Birla Institute of Technology and Science", "The Chinese University of Hong Kong"]
+author_affiliations = [[1], [2], [1], [3], [3], [1]]
+year = 2024
+venue = "KDD"
+booktitle = "Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
+pages = "3770--3781"
+doi = "10.1145/3637528.3672039"
+topics = ["geometry"]
+paper = "https://arxiv.org/abs/2407.01290"
+pdf = "https://arxiv.org/pdf/2407.01290"
+website = "https://graph-and-geometric-learning.github.io/projects/hypformer"
+code = "https://github.com/Graph-and-Geometric-Learning/hyperbolic-transformer"
+data = "https://ogb.stanford.edu/docs/nodeprop/"
+summary = "Hypformer uses hyperbolic geometry to represent hierarchies and linear attention to connect distant nodes in large graphs."
+summary_zh = "Hypformer 用双曲几何表示层次结构，通过线性注意力在大规模图中关联相距很远的节点。"
+
+[comparison]
+metric = "Subject classification accuracy on ogbn-arxiv"
+metric_zh = "ogbn-arxiv 论文主题分类准确率"
+baseline = "SGFormer"
+baseline_score = 72.4
+score = 73.2
+table = 1
+source = "https://arxiv.org/pdf/2407.01290#page=7"
