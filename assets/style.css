@@ -120,6 +120,9 @@ input::placeholder { color: var(--soft); }
 .card:hover img { transform: scale(1.04); }
 .info { display: grid; flex: 1; grid-template-columns: 1fr auto; column-gap: 26px; row-gap: 5px; }
 .metadata,.publication { gap: 9px; font-weight: 610; color: var(--blue); font-size: 13px; min-height: 22px; }
+.metadata { flex-wrap: wrap; }
+.pinned { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 5px; color: #224e99; background: #eaf2ff; font-size: 12px; font-weight: 580; }
+.pinned .icon { stroke-width: 2; }
 .award { background: #fff2cd; color: #83530a; border-radius: 5px; padding: 2px 7px; font-size: .9em; }
 .card h3 { font-size: 22px; font-weight: 635; letter-spacing: -.035em; }
 .card h3 a { gap: 8px; overflow-wrap: anywhere; width: fit-content; }
@@ -270,6 +273,9 @@ pre { font: 14px/1.7 ui-monospace,monospace; background: var(--mist); padding: 2
   .card h3 { font-size: 19px; }
   .visual { min-width: 0; width: min(25%,100px); position: absolute; top: 24px; right: 0; }
   .card .metadata,.card h3 { margin-right: 26%; }
+  .card .metadata { gap: 6px; }
+  .pinned { padding: 3px; }
+  .pinned span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .info p { font-size: 14px; margin-top: 7px; }
 }
 @media(prefers-reduced-motion:reduce) {

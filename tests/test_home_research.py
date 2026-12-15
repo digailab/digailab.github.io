@@ -2,6 +2,10 @@
 
 from html.parser import HTMLParser
 import unittest
+import tomllib
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from urllib.parse import parse_qs, urljoin, urlsplit
 
 import build
@@ -15,6 +19,8 @@ class Home(HTMLParser):
         super().__init__()
         self.ids, self.areas, self.filters, self.nav, self.text = [], [], [], [], []
         self.coverage = set()
+        self.projects = []
+        self.pinned = []
         self.in_nav = self.in_research = False
         self.feed((build.OUT / home.strip("/") / "index.html").read_text(encoding="utf-8"))
         self.close()
@@ -33,6 +39,10 @@ class Home(HTMLParser):
             self.areas.append((a["data-area"], a["href"]))
         if tag == "button" and "data-topic" in a:
             self.filters.append(a["data-topic"])
+        if tag == "a" and a.get("class") == "visual":
+            self.projects.append(a["href"])
+        if tag == "span" and a.get("class") == "pinned":
+            self.pinned.append(self.projects[-1])
         if "data-topics" in a:
             self.coverage.update(a["data-topics"].split())
 
@@ -48,6 +58,31 @@ class Home(HTMLParser):
 
 
 class ResearchTests(unittest.TestCase):
+    def test_homepage_pins_and_unpinned_order(self):
+        projects = build.load_projects()
+        by_slug = {p["slug"]: p for p in projects}
+        pins = tomllib.loads((build.ROOT / "pinned.toml").read_text())["projects"]
+        order = pins + [p["slug"] for p in projects if p["slug"] not in pins]
+        for home in ("/", "/zh/"):
+            with self.subTest(home=home):
+                page = Home(home)
+                urls = [by_slug[s].get("page", f"{home}projects/{s}/") for s in order]
+                self.assertEqual(page.projects, urls)
+                self.assertEqual(page.pinned, urls[:len(pins)])
+                self.assertEqual(len(page.projects), len(projects))
+
+    def test_invalid_and_empty_pins(self):
+        sample = build.load_projects()[0]
+        with TemporaryDirectory() as tmp, patch.object(build, "ROOT", Path(tmp)):
+            config = Path(tmp) / "pinned.toml"
+            for item in ('["missing"]', str([sample["slug"]] * 2), '"oops"'):
+                config.write_text(f"projects = {item}")
+                with self.assertRaisesRegex(ValueError, "pinned.toml"):
+                    build.project_cards([sample], "/", False)
+            config.write_text("projects = []")
+            self.assertEqual(build.project_cards([sample], "/", False),
+                             build.make_card(sample, "/", False))
+
     def test_area_links_and_filters(self):
         for home in ("/", "/zh/"):
             with self.subTest(home=home):

@@ -1,0 +1,9 @@
+# 项目目录名按中英文首页置顶顺序排列。设为 [] 可取消全部置顶。
+projects = [
+    "flatland",
+    "hela-mem",
+    "herec",
+    "pcb-bench",
+    "psi-rag",
+    "hyplora",
+]

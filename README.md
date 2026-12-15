@@ -26,7 +26,7 @@ python3 -m unittest discover -s tests -v
 python3 -m http.server 8000 --directory _site --bind 127.0.0.1
 ```
 
-Open [the preview](http://127.0.0.1:8000/). Each build replaces the generated `_site/` directory. Project cards sort by year and then folder name.
+Open [the preview](http://127.0.0.1:8000/). Each build replaces the generated `_site/` directory. Edit [pinned.toml](pinned.toml) to pin project folders in the desired order on both homepages. The remaining cards sort by year (newest first) and then folder name. Use an empty list to clear the pins.
 
 ## Sources
 

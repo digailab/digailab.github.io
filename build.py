@@ -188,7 +188,12 @@ def code_button(p):
     return ("code", "Code", "代码", "github" if url.hostname == "github.com" else "link")
 
 
-def make_card(p, home, zh):
+def make_card(p, home, zh, pinned=False):
+    marker = ""
+    if pinned:
+        label = "置顶" if zh else "Pinned"
+        marker = f'<span class="pinned">{icon("pin")}<span>{label}</span></span>'
+
     target = p.get("page", f"{home}projects/{p['slug']}/")
     search = " ".join([p["name"], p["slug"], p["title"], *p["authors"], p["venue"],
                        str(p["year"]), p.get("distinction", ""), p["summary"], p.get("summary_zh", "")])
@@ -203,12 +208,27 @@ def make_card(p, home, zh):
         <img src="{p['cover']}" alt="" width="1200" height="580" loading="lazy">
       </a>
       <div class="info">
-        <div class="metadata">{venue(p)}</div>
+        <div class="metadata">{marker}{venue(p)}</div>
         <h3><a href="{escape(target)}">{escape(p['name'])} {icon('out' if 'page' in p else 'arrow')}</a></h3>
         <p>{local(p, "summary", zh)}</p>
         <div class="actions">{links}</div>
       </div>
     </article>"""
+
+
+def project_cards(projects, home, zh):
+    config = ROOT / "pinned.toml"
+    pins = tomllib.loads(config.read_text(encoding="utf-8"))["projects"] if config.exists() else []
+    if not isinstance(pins, list) or not all(isinstance(s, str) for s in pins):
+        raise ValueError("pinned.toml expects a list of project directory names")
+    remaining = {p["slug"]: p for p in projects}
+    cards = []
+    for slug in pins:
+        if slug not in remaining:
+            raise ValueError(f"Unknown or duplicate project in pinned.toml: {slug}")
+        cards.append(make_card(remaining.pop(slug), home, zh, pinned=True))
+    cards.extend(make_card(p, home, zh) for p in remaining.values())
+    return "".join(cards)
 
 
 def home_html(projects, resources, home, zh):
@@ -261,7 +281,7 @@ def home_html(projects, resources, home, zh):
         options="".join(f"<option>{year}</option>" for year in years),
         search="搜索项目、作者或会议" if zh else "Search projects", reset="清除筛选" if zh else "Clear filters",
         empty="没有匹配的项目。试试其他关键词或清除筛选。" if zh else "No matching projects. Try another keyword or clear the filters.",
-        cards="".join(make_card(p, home, zh) for p in projects), papers="".join(papers),
+        cards=project_cards(projects, home, zh), papers="".join(papers),
         resources="综述与资源" if zh else "Surveys & Resources", about="关于实验室" if zh else "About the Lab",
         intro=intro, join="加入我们" if zh else "Join the lab", out=icon("out"),
         recruit=PI + ("recruitment/" if zh else "recruitment_en/"),
