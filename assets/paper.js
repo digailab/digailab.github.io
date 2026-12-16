@@ -39,8 +39,11 @@ addEventListener("resize", updateIndex);
 addEventListener("load", updateIndex);
 updateIndex();
 
+const toTop = document.querySelector(".to-top");
+toTop.dataset.tip = toTop.getAttribute("aria-label");
+
 function enlargeFigures() {
-  const dialog = element("dialog", "lightbox");
+  const dialog = element("dialog", "figure-viewer");
   const tools = element("div", "viewer-tools");
   const viewport = element("div", "image-viewport");
   const full = element("img");
@@ -49,12 +52,13 @@ function enlargeFigures() {
   source.rel = "noopener";
   const minus = element("button", "", "−");
   const plus = element("button", "", "+");
-  const close = element("button", "", "×");
+  const close = element("button", "viewer-close", "×");
+  close.autofocus = true;
   const level = element("button", "zoom-level");
   for (const [button, label] of [[minus, zh ? "缩小" : "Zoom out"], [plus, zh ? "放大" : "Zoom in"],
     [close, zh ? "关闭" : "Close"], [level, zh ? "适合窗口" : "Fit to window"]]) {
     button.setAttribute("aria-label", label);
-    button.title = label;
+    button.dataset.tip = label;
   }
   let zoom;
   function magnify(value) {
@@ -71,58 +75,97 @@ function enlargeFigures() {
   minus.onclick = () => magnify(zoom - .5);
   plus.onclick = () => magnify(zoom + .5);
   level.onclick = () => magnify(1);
-  close.onclick = () => dialog.close();
+  // The shared viewer takes the image's place in the document, leaving the page usable.
+  let opener;
+  function dismiss(restoreFocus = true) {
+    if (!dialog.open) return;
+    dialog.close();
+    dialog.remove();
+    opener.hidden = false;
+    if (restoreFocus) opener.focus();
+    opener = null;
+  }
+  close.onclick = () => dismiss();
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && dialog.open) {
+      event.preventDefault();
+      dismiss();
+    }
+  });
   full.onclick = () => magnify(zoom < 2 ? 2 : 1);
   viewport.tabIndex = 0;
   tools.append(source, minus, level, plus, close);
   viewport.append(full);
   dialog.append(tools, viewport);
-  document.body.append(dialog);
-  dialog.addEventListener("click", e => {
-    if (e.target === dialog) dialog.close();
-  });
   for (const image of document.querySelectorAll(".manuscript figure img")) {
     const button = element("button", "diagram");
     const label = (zh ? "放大查看 " : "Enlarge ") + image.alt;
     button.setAttribute("aria-label", label);
     button.setAttribute("aria-haspopup", "dialog");
+    button.dataset.tip = zh ? "放大查看图片" : "Enlarge image";
     image.replaceWith(button);
     button.append(image);
     button.addEventListener("click", () => {
+      dismiss(false);
+      opener = button;
+      button.before(dialog);
+      button.hidden = true;
       source.href = full.src = image.src;
       full.alt = image.alt;
       dialog.setAttribute("aria-label", image.alt);
-      dialog.showModal();
+      dialog.show();
       zoom = 1;
-      magnify(innerWidth < 600 ? 2 : 1);
+      magnify(viewport.clientWidth < 600 ? 2 : 1.5);
       viewport.scrollTo(0, 0);
       close.focus();
     });
   }
+  return panel => {
+    if (panel.contains(dialog)) dismiss(false);
+  };
 }
 
-function attachSnapshot(figure, snapshot, chartNodes) {
+function attachSnapshot(figure, snapshot, chartNodes, index) {
   // A matching filename links the data and the printed table without duplicating either.
   const image = snapshot?.matches("figure") && snapshot.querySelector("img");
   if (!image || image.src.split("/").pop().split(".")[0] !== figure.dataset.table) return;
   const modes = element("div", "result-modes");
-  const printed = element("button", "", zh ? "论文原表" : "Paper table");
-  const chart = element("button", "", zh ? "对比模型" : "Compare models");
-  modes.append(printed, chart);
-  function showPaper(on) {
-    for (const node of chartNodes) node.hidden = on;
-    snapshot.hidden = !on;
-    printed.setAttribute("aria-pressed", String(on));
-    chart.setAttribute("aria-pressed", String(!on));
+  const caption = figure.querySelector("figcaption");
+  modes.setAttribute("role", "tablist");
+  modes.setAttribute("aria-label", caption.textContent);
+  const tabs = [
+    element("button", "", zh ? "论文原表" : "Paper table"),
+    element("button", "", zh ? "对比模型" : "Compare models")
+  ];
+  const panels = tabs.map(() => element("div", "result-panel"));
+  panels[0].append(snapshot);
+  panels[1].append(...chartNodes);
+  function selectTab(selected) {
+    tabs.forEach((tab, i) => {
+      const active = i === selected;
+      if (!active) dismissViewerInside(panels[i]);
+      panels[i].hidden = !active;
+      tab.tabIndex = active ? 0 : -1;
+      tab.setAttribute("aria-selected", String(active));
+    });
   }
-  printed.onclick = () => showPaper(true);
-  chart.onclick = () => showPaper(false);
-  figure.querySelector("figcaption").after(modes, snapshot);
-  showPaper(true);
+  tabs.forEach((tab, i) => {
+    const id = "result-" + index + "-" + i;
+    tab.id = id + "-tab";
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", id);
+    panels[i].id = id;
+    panels[i].setAttribute("role", "tabpanel");
+    panels[i].setAttribute("aria-labelledby", tab.id);
+    tab.onclick = () => selectTab(i);
+  });
+  modes.append(...tabs);
+  caption.after(modes, ...panels);
+  selectTab(0);
 }
 
 // The Markdown table stays readable without JS and is the sole source of chart data.
-function compare(figure) {
+function compare(figure, index) {
   const table = figure.querySelector("table");
   const values = row => Array.from(row.cells, cell => cell.textContent.trim());
   const fields = values(table.tHead.rows[0]);
@@ -150,8 +193,8 @@ function compare(figure) {
   const details = element("details");
   details.append(element("summary", "", zh ? "展开或收起完整数据表" : "Full results table"), table.parentElement);
   table.classList.add("paired");
-  attachSnapshot(figure, figure.nextElementSibling, [plot, controls, unit]);
   figure.append(controls, unit, plot, details);
+  attachSnapshot(figure, figure.nextElementSibling, [controls, unit, plot], index);
 
   function show() {
     const pair = pairs[select.selectedIndex];
@@ -173,7 +216,6 @@ function compare(figure) {
       const diff = Number((pair[1][i] - pair[0][i]).toFixed(precision));
       const sign = diff > 0 ? "+" : "";
       const delta = element("span", "change" + (diff < 0 ? " negative" : ""), sign + diff.toFixed(precision));
-      delta.title = zh ? "准确率之差（百分点）" : "Difference in percentage points";
       group.append(delta);
       plot.append(group);
     }
@@ -182,5 +224,5 @@ function compare(figure) {
   show();
 }
 
-for (const figure of document.querySelectorAll(".results-table")) compare(figure);
-enlargeFigures();
+const dismissViewerInside = enlargeFigures();
+document.querySelectorAll(".results-table").forEach(compare);

@@ -102,3 +102,8 @@ python3 -m http.server 8000 --directory _site --bind 127.0.0.1
 打开[英文首页](http://127.0.0.1:8000/)和[中文首页](http://127.0.0.1:8000/zh/)。站内项目页地址分别为 `/projects/<slug>/` 和 `/zh/projects/<slug>/`。修改源文件后重新运行构建并刷新页面。
 
 将项目目录提交到你的分支，向 `digailab/digailab.github.io` 的 `main` 发起 Pull Request。跳过生成的 `_site/`。GitHub Actions 会自动检查提交，合并后自动发布到[实验室主页](https://digailab.github.io/)。
+
+
+## 更新首页轮播
+
+第一张保留实验室介绍。在 [pinned.toml](pinned.toml) 顶部的 `carousel` 列表中按顺序填写四个不同的项目目录名。每张图自动使用项目的 `hero.webp`，缺图时回退到封面。标题和摘要沿用项目元数据及首页别名。更改轮播顺序不会改变论文置顶顺序，所有论文仍可在项目列表中找到。

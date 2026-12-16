@@ -8,6 +8,10 @@ The Data Intelligence and Geometric AI Laboratory at HKUST(GZ) shares papers, co
 
 Edit the bilingual summaries and labels in [research.toml](research.toml). Project metadata uses the same keys in `topics`. A paper may appear in several areas.
 
+## Featured slides
+
+The first slide introduces the lab. Set `carousel` at the top of [pinned.toml](pinned.toml) to four different project directory names. Each slide uses the project's existing hero image, short name and localized summary. These projects remain in the main index. The carousel advances only on user input.
+
 ## Add a publication
 
 Start with [one Markdown file](templates/new-project.md). Save it as `projects/<slug>/page.md` and replace the example metadata and article with your own. The site generates the project listing, paper page, navigation and citation. An optional `page.zh.md` contains just the translated body. English is the fallback.

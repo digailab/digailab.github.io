@@ -240,9 +240,55 @@ def make_card(p, home, zh, pinned=False, display=None):
     </article>"""
 
 
-def project_cards(projects, home, zh):
+def homepage_settings():
     config = ROOT / "pinned.toml"
-    data = tomllib.loads(config.read_text(encoding="utf-8")) if config.exists() else {}
+    return tomllib.loads(config.read_text(encoding="utf-8")) if config.exists() else {}
+
+
+def carousel(projects, home, zh, settings):
+    projects_by_slug = {p["slug"]: p for p in projects}
+    selected = settings.get("carousel", [])
+    if (not isinstance(selected, list) or (selected and len(selected) != 4)
+            or any(not isinstance(s, str) or s not in projects_by_slug for s in selected)
+            or len(set(selected)) != len(selected)):
+        raise ValueError("pinned.toml carousel needs four distinct project directory names")
+
+    title = "数据智能与<br>几何人工智能实验室" if zh else "Data Intelligence<br><em>&amp;</em> Geometric AI"
+    summary = ("我们研究智能体如何从经验中学习、语言模型如何推理，以及如何用几何方法组织和检索知识。"
+               if zh else "We study how AI systems learn from experience, reason through problems, and find relevant evidence.")
+    slides = [(title, summary, "DIGAI Lab <span>/</span> HKUST(GZ)", "/assets/terrain.webp",
+               "#research", "探索研究方向" if zh else "Explore research")]
+    for slug in selected:
+        p = projects_by_slug[slug]
+        label = settings.get("cards", {}).get(slug, {}).get("name", p["name"])
+        slides.append((escape(label), local(p, "summary", zh), venue(p),
+                       p.get("hero", p["cover"]), escape(p.get("page", f"{home}projects/{slug}/")),
+                       "查看项目" if zh else "View project"))
+
+    markup = []
+    for i, (headline, text, kicker, src, url, action) in enumerate(slides):
+        heading = "h2" if i else "h1"
+        hidden = " hidden" if i else ""
+        image_style = 'class="feature-art" loading="lazy"' if i else 'class="terrain" fetchpriority="high"'
+        description = "轮播内容" if zh else "slide"
+        markup.append(f"""
+    <div class="slide" role="group" aria-roledescription="{description}" aria-label="{i+1} / {len(slides)}"{hidden}>
+      <img {image_style} src="{src}" alt="" draggable="false">
+      <div class="wrap">
+        <div class="headline">
+          <p class="eyebrow">{kicker}</p>
+          <{heading}>{headline}</{heading}>
+          <p class="mission">{text}</p>
+          <a class="slide-link" href="{url}">{action} {icon("arrow")}</a>
+        </div>
+      </div>
+    </div>""")
+    return "".join(markup), len(slides)
+
+
+def project_cards(projects, home, zh, data=None):
+    if data is None:
+        data = homepage_settings()
     groups = data.get("groups", [data])
     labels = data.get("cards", {})
     remaining = {p["slug"]: p for p in projects}
@@ -270,19 +316,31 @@ def home_html(projects, resources, home, zh):
             raise ValueError(f"Invalid research key: {topic}")
         labels[topic] = local(area, "filter", zh)
         name = local(area, "name", zh)
+        expanded = " open" if not areas else ""
         areas.append(f"""
-        <article class="area">
-          <a data-area="{topic}" href="{home}?topic={topic}#projects" aria-label="{name} · {related}">
+        <details class="area" name="research-areas"{expanded}>
+          <summary>
             <img src="/assets/research/{topic}.webp" width="840" height="564" alt="">
-            <h3>{name}</h3>
+            <span>{name}</span>
+          </summary>
+          <div class="area-body">
             <p>{local(area, "text", zh)}</p>
-            <span>{related} {icon("arrow")}</span>
-          </a>
-        </article>""")
-    buttons = "".join(
-        f'<button data-topic="{key}" aria-pressed="{str(not key).lower()}">{label}</button>'
-        for key, label in labels.items()
-    )
+            <a data-area="{topic}" href="{home}?topic={topic}#projects" aria-label="{name} · {related}">
+              {related} {icon("arrow")}
+            </a>
+          </div>
+        </details>""")
+    buttons = []
+    for key, label in labels.items():
+        hint = local(TOPICS[key], "name", zh) if key else label
+        tooltip = f' data-tip="{hint}"' if hint != label else ""
+        buttons.append(
+            f'<button type="button" role="tab" id="topic-{key or "all"}" data-topic="{key}" '
+            f'aria-controls="project-results" aria-selected="{str(not key).lower()}" '
+            f'tabindex="{-1 if key else 0}"{tooltip}>{label}</button>'
+        )
+    settings = homepage_settings()
+    slides, slide_total = carousel(projects, home, zh, settings)
     years = sorted({p["year"] for p in projects}, reverse=True)
     papers = []
     for r in resources:
@@ -300,19 +358,20 @@ def home_html(projects, resources, home, zh):
              f"{pi} leads the Data Intelligence and Geometric AI Laboratory (DIGAI Lab) in the "
              "Artificial Intelligence Thrust at The Hong Kong University of Science and Technology (Guangzhou).")
     return template(
-        "home", home=home, headline="数据智能与<br>几何人工智能实验室" if zh else "Data Intelligence<br><em>&amp;</em> Geometric AI",
-        mission=("我们研究智能体如何从经验中学习、语言模型如何推理，以及如何用几何方法组织和检索知识。"
-                 if zh else "We study how AI systems learn from experience, reason through problems, and find relevant evidence."),
+        "home", home=home, slides=slides, slide_total=slide_total,
+        hero_label="实验室与精选项目" if zh else "Lab and featured projects",
+        carousel_label="轮播" if zh else "carousel", allow_many="允许同时展开" if zh else "Open multiple areas",
+        previous="上一张" if zh else "Previous slide", next="下一张" if zh else "Next slide",
         areas="".join(areas), areas_title="研究方向" if zh else "Research Areas",
         arrow=icon("arrow"), view_all="所有项目" if zh else "All projects",
         pager="项目分页" if zh else "Project pages",
-        total=len(projects), research="研究项目" if zh else "Research Projects", buttons=buttons,
+        total=len(projects), research="研究项目" if zh else "Research Projects", buttons="".join(buttons),
         topic_label="研究方向" if zh else "Research area", year_label="发表年份" if zh else "Publication year",
         years="全部年份" if zh else "All years", down=icon("down"), search_icon=icon("search"),
         options="".join(f"<option>{year}</option>" for year in years),
         search="搜索项目、作者或会议" if zh else "Search projects", reset="清除筛选" if zh else "Clear filters",
         empty="没有匹配的项目。试试其他关键词或清除筛选。" if zh else "No matching projects. Try another keyword or clear the filters.",
-        cards=project_cards(projects, home, zh), papers="".join(papers),
+        cards=project_cards(projects, home, zh, settings), papers="".join(papers),
         resources="综述与资源" if zh else "Surveys & Resources", about="关于实验室" if zh else "About the Lab",
         intro=intro, join="加入我们" if zh else "Join the lab",
         recruit=PI + ("recruitment/" if zh else "recruitment_en/"),
@@ -422,6 +481,8 @@ def write_page(zh, subpath, content, title, description, cover, markdown=False):
         research_nav="研究方向" if zh else "Research",
         projects="研究项目" if zh else "Projects", resources="资源" if zh else "Resources",
         about="关于我们" if zh else "About", contribute="提交项目" if zh else "Submit a project",
+        github_tip="在 GitHub 查看实验室项目" if zh else "Browse our GitHub repositories",
+        language_tip="Switch to English" if zh else "切换至中文",
         github=icon("github"), globe=icon("globe"), menu=icon("menu"), close=icon("close"),
     )
     directory = OUT / target.lstrip("/")

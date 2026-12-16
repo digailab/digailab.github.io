@@ -1,17 +1,18 @@
-<section class="hero" aria-labelledby="lab-name">
-  <img class="terrain" alt="" src="/assets/terrain.webp" width="2200" height="960" fetchpriority="high">
-  <div class="wrap">
-    <div class="headline">
-      <p class="eyebrow">DIGAI Lab <span>/</span> HKUST(GZ)</p>
-      <h1 id="lab-name">$headline</h1>
-      <p class="mission">$mission</p>
+<section class="hero" aria-label="$hero_label" aria-roledescription="$carousel_label">
+  $slides
+  <div class="carousel-controls" hidden>
+    <button type="button" class="slide-prev" data-tip="$previous" aria-label="$previous">$down</button>
+    <button type="button" class="slide-next" data-tip="$next" aria-label="$next">$down</button>
+    <div class="slide-count" aria-live="polite" aria-atomic="true">
+      <span class="sr slide-title"></span><span class="current">1</span> / $slide_total
     </div>
   </div>
 </section>
 <div class="wrap">
   <section id="research" class="block">
-    <div class="section-title">
+    <div class="area-intro">
       <h2>$areas_title</h2>
+      <label class="expand-choice" hidden><input type="checkbox" id="multiple-areas"> $allow_many</label>
       <a class="view-all" href="${home}#projects" data-show-all>$view_all $arrow</a>
     </div>
     <div class="areas">$areas</div>
@@ -25,13 +26,15 @@
       </div>
     </div>
     <div class="tools" hidden>
-      <div class="topics" role="group" aria-label="$topic_label">$buttons</div>
+      <div class="topics" role="tablist" aria-label="$topic_label">$buttons</div>
       <div class="pager" role="navigation" aria-label="$pager" hidden></div>
     </div>
     <span class="sr" role="status" id="count"></span>
-    <div class="cards">$cards</div>
-    <div class="pager" role="navigation" aria-label="$pager" hidden></div>
-    <div id="empty" hidden><p>$empty</p><button type="button">$reset</button></div>
+    <div id="project-results" role="tabpanel" tabindex="0" aria-labelledby="topic-all">
+      <div class="cards">$cards</div>
+      <div class="pager" role="navigation" aria-label="$pager" hidden></div>
+      <div id="empty" hidden><p>$empty</p><button type="button">$reset</button></div>
+    </div>
   </section>
   <section id="resources" class="block">
     <h2>$resources</h2>

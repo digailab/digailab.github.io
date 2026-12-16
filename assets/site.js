@@ -21,6 +21,175 @@ document.addEventListener("keydown", event => {
   }
 });
 
+// Keep one tab stop per group, whether the content is filtered or switched.
+document.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const tab = event.target.closest('[role="tab"]');
+  if (!tab) return;
+  const tabs = Array.from(tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]'));
+  const i = tabs.indexOf(tab);
+  const targets = {ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length,
+    Home: 0, End: tabs.length - 1};
+  const next = tabs[targets[event.key]];
+  if (!next) return;
+  event.preventDefault();
+  next.focus({preventScroll: true});
+  next.click();
+  next.scrollIntoView({block: "nearest", inline: "nearest"});
+});
+
+function tooltips() {
+  const tip = document.createElement("div");
+  tip.id = "control-hint";
+  tip.setAttribute("role", "tooltip");
+  tip.hidden = true;
+  document.body.append(tip);
+  let owner;
+
+  function hide() {
+    if (owner) owner.removeAttribute("aria-describedby");
+    owner = null;
+    tip.hidden = true;
+  }
+
+  function show(target) {
+    if (!target || target === owner || target.disabled) return;
+    hide();
+    owner = target;
+    tip.textContent = target.dataset.tip;
+    tip.hidden = false;
+    owner.setAttribute("aria-describedby", tip.id);
+    const box = owner.getBoundingClientRect();
+    const left = box.left + (box.width - tip.offsetWidth) / 2;
+    tip.style.left = Math.max(8, Math.min(left, innerWidth - tip.offsetWidth - 8)) + "px";
+    const top = box.top - tip.offsetHeight - 9;
+    tip.style.top = Math.min(top > 6 ? top : box.bottom + 9, innerHeight - tip.offsetHeight - 8) + "px";
+  }
+  document.addEventListener("pointerover", e => {
+    if (e.pointerType !== "touch") show(e.target.closest("[data-tip]"));
+  });
+  document.addEventListener("focusin", e => {
+    if (e.target.matches(":focus-visible")) show(e.target.closest("[data-tip]"));
+  });
+  document.addEventListener("pointerout", e => {
+    if (owner?.contains(e.target) && !owner.contains(e.relatedTarget)) hide();
+  });
+  document.addEventListener("focusout", e => { if (owner === e.target) hide(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+  document.addEventListener("click", e => { if (e.detail) hide(); }, true);
+  window.addEventListener("scroll", hide, {passive: true, capture: true});
+  window.addEventListener("resize", hide);
+}
+tooltips();
+
+// Fast and cached images never show placeholders. A stalled request leaves
+// the text usable, with an indeterminate progress bar in the image slot.
+function watchImage(frame) {
+  const image = frame.querySelector("img");
+  if (image.complete || frame.hasAttribute("aria-busy")) return;
+  frame.setAttribute("aria-busy", "true");
+  const delay = setTimeout(() => frame.classList.add("pending"), 140);
+  const slow = setTimeout(() => {
+    frame.classList.remove("pending");
+    const progress = document.createElement("progress");
+    progress.setAttribute("aria-label", document.documentElement.lang.startsWith("zh")
+      ? "图片加载中" : "Loading image");
+    frame.append(progress);
+  }, 10000);
+  function finish() {
+    clearTimeout(delay);
+    clearTimeout(slow);
+    frame.classList.remove("pending");
+    frame.removeAttribute("aria-busy");
+    frame.querySelector("progress")?.remove();
+    image.removeEventListener("load", finish);
+    image.removeEventListener("error", finish);
+  }
+  image.addEventListener("load", finish);
+  image.addEventListener("error", finish);
+}
+
+function setupCarousel(hero) {
+  const slides = Array.from(hero.querySelectorAll(".slide"));
+  let current = 0;
+  watchImage(slides[0]);
+  if (slides.length < 2) return;
+  const controls = hero.querySelector(".carousel-controls");
+  controls.hidden = false;
+  function step(direction) {
+    const old = slides[current];
+    const moveFocus = old.contains(document.activeElement);
+    current = (current + direction + slides.length) % slides.length;
+    old.hidden = true;
+    const slide = slides[current];
+    slide.hidden = false;
+    watchImage(slide);
+    controls.querySelector(".current").textContent = current + 1;
+    controls.querySelector(".slide-title").textContent = slide.querySelector("h1,h2").innerText + " ";
+    if (moveFocus) slide.querySelector("a").focus({preventScroll: true});
+  }
+  hero.querySelector(".slide-prev").onclick = () => step(-1);
+  hero.querySelector(".slide-next").onclick = () => step(1);
+  hero.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    step(event.key === "ArrowRight" ? 1 : -1);
+  });
+
+  // A vertical gesture belongs to page scrolling. A tap still follows the CTA.
+  let start;
+  hero.addEventListener("pointerdown", e => {
+    if (!e.isPrimary || e.button !== 0 || e.target.closest("button")) {
+      start = null;
+      return;
+    }
+    start = e;
+  });
+  hero.addEventListener("pointercancel", () => { start = null; });
+  hero.addEventListener("pointerup", e => {
+    if (!start || start.pointerId !== e.pointerId) return;
+    const dx = e.clientX - start.clientX, dy = e.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+    step(dx < 0 ? 1 : -1);
+  });
+}
+
+function setupResearch() {
+  const choice = $("#multiple-areas");
+  const areas = Array.from(document.querySelectorAll("details.area"));
+  let latest = areas.find(a => a.open);
+  function group() {
+    for (const area of areas) {
+      if (choice.checked) area.removeAttribute("name");
+      else {
+        if (area !== latest) area.open = false;
+        area.setAttribute("name", "research-areas");
+      }
+    }
+  }
+  for (const area of areas) {
+    area.addEventListener("toggle", () => {
+      if (!area.open) return;
+      latest = area;
+      if (!choice.checked) group();
+    });
+  }
+  choice.onchange = () => {
+    if (!latest?.open) latest = areas.find(a => a.open);
+    group();
+  };
+  choice.closest("label").hidden = false;
+  group();
+}
+
+if ($(".paper-heading")) watchImage($(".paper-heading"));
+if ($(".hero")) {
+  setupCarousel($(".hero"));
+  setupResearch();
+}
+
 const tools = $(".tools");
 if (tools) {
   const section = $("#projects");
@@ -35,6 +204,7 @@ if (tools) {
   const index = cards.map(card => normalize(card.dataset.search));
   const pageSize = 9;
   const featured = section.querySelectorAll(".pinned").length;
+  const panel = $("#project-results");
   let topic = "";
 
   function pageURL(page) {
@@ -59,6 +229,7 @@ if (tools) {
         a.href = url.href;
         a.textContent = text;
         a.setAttribute("aria-label", label);
+        if (text === "←" || text === "→") a.dataset.tip = label;
         if (page === current) a.setAttribute("aria-current", "page");
         pager.append(a);
       };
@@ -85,7 +256,17 @@ if (tools) {
     for (const card of cards) card.hidden = !visible.has(card);
     for (const label of groups) label.hidden = Boolean(filtered || page !== 1);
     for (const button of buttons) {
-      button.setAttribute("aria-pressed", String(topic === button.dataset.topic));
+      const selected = topic === button.dataset.topic;
+      button.setAttribute("aria-selected", String(selected));
+      button.tabIndex = selected ? 0 : -1;
+      if (selected) {
+        panel.setAttribute("aria-labelledby", button.id);
+        const strip = button.parentElement;
+        const pos = button.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+        if (pos < 0 || pos + button.offsetWidth > strip.clientWidth) {
+          strip.scrollLeft += pos - (strip.clientWidth - button.offsetWidth) / 2;
+        }
+      }
     }
     $("#empty").hidden = count !== 0;
     $("#projects .total").textContent = count;

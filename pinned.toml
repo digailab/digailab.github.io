@@ -1,3 +1,6 @@
+# 首屏固定为实验室介绍，接下来四张轮播图来自下列项目的主图与简介。
+carousel = ["hela-mem", "helm", "psi-rag", "hyplora"]
+
 # 首页按这里的分组和项目顺序展示，其余论文从第二页开始。
 [[groups]]
 title = "LLMs and Agents"
