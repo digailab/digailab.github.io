@@ -60,18 +60,20 @@ class HomeInteractionTests(unittest.TestCase):
                 catalog = {a.get("href") for a in with_class(page, "visual")}
                 self.assertEqual(len(set(targets) & catalog), 4)
 
-    def test_grouped_research_disclosures(self):
+    def test_research_descriptions_and_links_are_always_visible(self):
         for lang, page in self.pages.items():
             with self.subTest(lang=lang):
-                areas = with_class(page.find(".//*[@id='research']"), "area")
+                research = page.find(".//*[@id='research']")
+                self.assertIsNone(research.find(".//details"))
+                self.assertIsNone(research.find(".//input"))
+                areas = with_class(research, "area")
                 self.assertEqual(len(areas), 4)
-                self.assertTrue(areas[0].get("name"))
-                self.assertEqual(sum("open" in area.attrib for area in areas), 1)
                 for area in areas:
-                    self.assertEqual(area.tag, "details")
-                    self.assertEqual(area.get("name"), areas[0].get("name"))
-                    self.assertIsNotNone(area.find("summary"))
-                    self.assertIsNotNone(area.find(".//a[@data-area]"))
+                    link = area.find("a[@data-area]")
+                    self.assertIsNotNone(link)
+                    self.assertTrue(link.find("img").get("src"))
+                    for tag in ("h3", "p", "span"):
+                        self.assertTrue("".join(link.find(tag).itertext()).strip())
 
     def test_topic_tabs_start_on_all(self):
         for lang, page in self.pages.items():

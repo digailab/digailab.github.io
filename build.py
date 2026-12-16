@@ -316,20 +316,15 @@ def home_html(projects, resources, home, zh):
             raise ValueError(f"Invalid research key: {topic}")
         labels[topic] = local(area, "filter", zh)
         name = local(area, "name", zh)
-        expanded = " open" if not areas else ""
         areas.append(f"""
-        <details class="area" name="research-areas"{expanded}>
-          <summary>
+        <article class="area">
+          <a data-area="{topic}" href="{home}?topic={topic}#projects" aria-label="{name} · {related}">
             <img src="/assets/research/{topic}.webp" width="840" height="564" alt="">
-            <span>{name}</span>
-          </summary>
-          <div class="area-body">
+            <h3>{name}</h3>
             <p>{local(area, "text", zh)}</p>
-            <a data-area="{topic}" href="{home}?topic={topic}#projects" aria-label="{name} · {related}">
-              {related} {icon("arrow")}
-            </a>
-          </div>
-        </details>""")
+            <span>{related} {icon("arrow")}</span>
+          </a>
+        </article>""")
     buttons = []
     for key, label in labels.items():
         hint = local(TOPICS[key], "name", zh) if key else label
@@ -360,7 +355,7 @@ def home_html(projects, resources, home, zh):
     return template(
         "home", home=home, slides=slides, slide_total=slide_total,
         hero_label="实验室与精选项目" if zh else "Lab and featured projects",
-        carousel_label="轮播" if zh else "carousel", allow_many="允许同时展开" if zh else "Open multiple areas",
+        carousel_label="轮播" if zh else "carousel",
         previous="上一张" if zh else "Previous slide", next="下一张" if zh else "Next slide",
         areas="".join(areas), areas_title="研究方向" if zh else "Research Areas",
         arrow=icon("arrow"), view_all="所有项目" if zh else "All projects",

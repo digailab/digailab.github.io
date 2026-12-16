@@ -156,39 +156,8 @@ function setupCarousel(hero) {
   });
 }
 
-function setupResearch() {
-  const choice = $("#multiple-areas");
-  const areas = Array.from(document.querySelectorAll("details.area"));
-  let latest = areas.find(a => a.open);
-  function group() {
-    for (const area of areas) {
-      if (choice.checked) area.removeAttribute("name");
-      else {
-        if (area !== latest) area.open = false;
-        area.setAttribute("name", "research-areas");
-      }
-    }
-  }
-  for (const area of areas) {
-    area.addEventListener("toggle", () => {
-      if (!area.open) return;
-      latest = area;
-      if (!choice.checked) group();
-    });
-  }
-  choice.onchange = () => {
-    if (!latest?.open) latest = areas.find(a => a.open);
-    group();
-  };
-  choice.closest("label").hidden = false;
-  group();
-}
-
 if ($(".paper-heading")) watchImage($(".paper-heading"));
-if ($(".hero")) {
-  setupCarousel($(".hero"));
-  setupResearch();
-}
+if ($(".hero")) setupCarousel($(".hero"));
 
 const tools = $(".tools");
 if (tools) {
