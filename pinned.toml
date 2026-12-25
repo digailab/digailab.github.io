@@ -5,7 +5,7 @@ carousel = ["hela-mem", "helm", "psi-rag", "hyplora"]
 [[groups]]
 title = "LLMs and Agents"
 title_zh = "大语言模型与智能体"
-projects = ["psi-rag", "hela-mem", "helm"]
+projects = ["lblm", "psi-rag", "hela-mem", "helm"]
 
 [[groups]]
 title = "Information Retrieval, Recommender Systems, and Personalization"
@@ -18,6 +18,10 @@ title_zh = "双曲与黎曼几何表示学习"
 projects = ["flatland", "hyplora", "hypformer"]
 
 # 这些展示名称仅用于首页，项目网址和正式引文保持不变。
+[cards.lblm]
+tag = "LLM Pretraining"
+tag_zh = "大模型预训练"
+
 [cards.psi-rag]
 name = "Tree-RAG"
 title_zh = "通过分层摘要树跨文档检索证据，为大语言模型提供生成答案所需的信息。"

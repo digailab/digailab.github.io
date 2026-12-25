@@ -41,11 +41,11 @@ html { scroll-padding-top: 71px; }
 .to-top { color: var(--text); padding: 9px 0 9px 9px; }
 .to-top .icon { transform: rotate(-90deg); }
 .manuscript { color: #334861; font-size: 17px; line-height: 1.79; padding-bottom: 62px; }
-.manuscript section { padding-block: 48px 50px; }
+.manuscript section { display: flow-root; padding-block: 48px 50px; }
 .manuscript section+section { border-top: 1px solid var(--line); }
 .manuscript h2,.manuscript h3,.manuscript strong { color: var(--ink); }
 .manuscript h2 { font-size: clamp(29px,2.45vw,36px); margin-bottom: 20px; }
-.manuscript h3 { font-size: 23px; font-weight: 620; letter-spacing: -.028em; margin: 36px 0 13px; }
+.manuscript h3 { clear: both; font-size: 23px; font-weight: 620; letter-spacing: -.028em; margin: 36px 0 13px; }
 .manuscript h2+h3 { margin-top: 26px; }
 .manuscript p { text-wrap: pretty; }
 .manuscript p+p { margin-top: 15px; }
@@ -67,6 +67,8 @@ html { scroll-padding-top: 71px; }
 .manuscript .chart-row:last-child i { background: linear-gradient(90deg,#3766db,#267bec); }
 .manuscript .chart-row:last-child b { color: var(--accent); font-weight: 700; }
 .manuscript figure:not(.chart) { margin: 28px 0; }
+.manuscript figure:has(img[src$="-side.png"]):not(:has(dialog[open])) { float: right; width: min(295px, 34%); margin: 4px 0 18px 28px; }
+.manuscript figure:has(img[src$="-side.png"]):not(:has(dialog[open])) .diagram { padding: 10px; }
 .manuscript figure img { display: block; width: 100%; height: auto; max-height: 680px; object-fit: contain; }
 .manuscript .diagram:has(img[src$=".png"]) { border: 1px solid var(--line); padding: clamp(9px,1.5vw,23px); border-radius: 12px; }
 .manuscript .diagram:hover { outline: 1px solid #9db6df; border-radius: 12px; }
@@ -219,6 +221,7 @@ html { scroll-padding-top: 71px; }
   .manuscript h3 { font-size: 21px; margin-top: 28px; }
   .figure-pair { display: block; margin: 0; }
   .manuscript .figure-pair figure { margin-block: 24px; }
+  .manuscript figure:has(img[src$="-side.png"]):not(:has(dialog[open])) { float: none; width: min(320px, 100%); margin: 20px auto; }
   .results-table { padding: 18px 14px 12px; }
   .benchmark { grid-template-columns: 82px 1fr 46px; gap: 3px 7px; font-size: 12px; }
   .score { font-size: 12px; }
