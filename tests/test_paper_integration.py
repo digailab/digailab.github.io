@@ -124,7 +124,7 @@ class PaperArtifactTests(unittest.TestCase):
                         self.assertIn(f'href="#{anchor}">{escape(label)}</a>', page)
                     self.assertIn(f'href="{other}{route}"', page)
                     self.assertIn(escape(build.citation(p)), page)
-                    for key in p.keys() & {"paper", "pdf", "arxiv", "code", "data", "demo", "website",
+                    for key in p.keys() & {"paper", "pdf", "arxiv", "code", "huggingface", "data", "demo", "website",
                                            "restricted_code", "related_code", "reading_list"}:
                         self.assertIn(f'href="{escape(p[key])}"', page)
                     self.assertIn('href="/assets/paper.css"', page)

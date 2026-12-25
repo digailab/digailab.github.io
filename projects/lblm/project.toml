@@ -1,0 +1,24 @@
+name = "LBLM"
+title = "Lorentz Busemann Language Models for Efficient Hyperbolic Language Modeling"
+authors = ["Zihao Liu", "Menglin Yang"]
+affiliations = ["HKUST(GZ)"]
+author_affiliations = [[1], [1]]
+corresponding = [2]
+year = 2027
+venue = "ICLR"
+booktitle = "International Conference on Learning Representations"
+topics = ["llm", "geometry"]
+paper = "https://openreview.net/forum?id=mEClfxTXs7"
+pdf = "https://openreview.net/pdf?id=mEClfxTXs7"
+code = "https://github.com/LiuGEO/LBLM"
+huggingface = "https://huggingface.co/LiuGEO/LBLM"
+summary = "LBLM keeps a standard Transformer backbone and introduces hyperbolic token embeddings only at the output layer through Lorentz Busemann Logits and Curvature Learning Riemannian Adam."
+summary_zh = "LBLM 保留标准 Transformer 主干，仅在输出层引入双曲词元嵌入，通过洛伦兹布斯曼对数（LBL）与曲率学习黎曼 Adam（CRAdam）实现高效双曲语言建模。"
+bibtex = '''
+@inproceedings{liu2027lblm,
+  title     = {Lorentz Busemann Language Models for Efficient Hyperbolic Language Modeling},
+  author    = {Liu, Zihao and Yang, Menglin},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027}
+}
+'''

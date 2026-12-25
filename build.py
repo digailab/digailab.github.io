@@ -31,7 +31,7 @@ def valid_url(value):
 
 
 CREDITS = {"affiliations", "author_affiliations", "corresponding", "equal_contribution"}
-OPTIONAL |= CREDITS | RESOURCE_LINKS | {"arxiv", "pdf", "website"}
+OPTIONAL |= CREDITS | RESOURCE_LINKS | {"arxiv", "pdf", "website", "huggingface"}
 
 
 def validate_credits(p):
@@ -92,7 +92,7 @@ def validate(p, slug, markdown=False):
         raise ValueError(f"{slug} has an unknown topic")
     if len(p.keys() & RESOURCE_LINKS) > 1:
         raise ValueError(f"{slug}: choose one code or reading list link")
-    for field in p.keys() & (RESOURCE_LINKS | {"paper", "demo", "data", "page", "arxiv", "pdf", "website"}):
+    for field in p.keys() & (RESOURCE_LINKS | {"paper", "demo", "data", "page", "arxiv", "pdf", "website", "huggingface"}):
         if not valid_url(p[field]):
             raise ValueError(f"{slug} needs an HTTPS address for {field}")
 
@@ -226,6 +226,8 @@ def make_card(p, home, zh, pinned=False, display=None):
         links += link(p[key], cn if zh else en, glyph)
     elif urlsplit(p.get("website", "")).hostname == "github.com":
         links += link(p["website"], "项目仓库" if zh else "Repository", "github")
+    if "huggingface" in p:
+        links += link(p["huggingface"], "Hugging Face", "huggingface")
     return f"""
     <article class="card" data-topics="{' '.join(p['topics'])}" data-year="{p['year']}" data-search="{escape(search)}">
       <a class="visual" href="{escape(target)}" tabindex="-1" aria-hidden="true">
@@ -424,7 +426,9 @@ def paper_html(p, home, zh):
     website = (("website", "Repository", "项目仓库", "github")
                if urlsplit(p.get("website", "")).hostname == "github.com"
                else ("website", "Project site", "原项目站", "globe"))
-    links = [publication_button(p), code_button(p), ("arxiv", "arXiv", "arXiv", "link"),
+    links = [publication_button(p), code_button(p),
+             ("huggingface", "Hugging Face", "Hugging Face", "huggingface"),
+             ("arxiv", "arXiv", "arXiv", "link"),
              ("data", "Data", "数据", "link"), ("demo", "Demo", "演示", "link"),
              website]
     return template(
